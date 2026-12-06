@@ -45,6 +45,41 @@ server manually, use Grok Build's native TOML shape:
 url = "https://mcp.ekubo.org/mcp"
 ```
 
+### Claude Code
+
+```sh
+claude mcp add --transport http ekubo https://mcp.ekubo.org/mcp
+```
+
+To share the server with everyone working in a repository, put the JSON from [Other MCP clients](#other-mcp-clients) in a `.mcp.json` file at the repository root instead.
+
+### Codex
+
+```sh
+codex mcp add ekubo --url https://mcp.ekubo.org/mcp
+```
+
+The command writes this entry to `~/.codex/config.toml`, which you can also add by hand:
+
+```toml
+[mcp_servers.ekubo]
+url = "https://mcp.ekubo.org/mcp"
+```
+
+### Cursor
+
+Add the server to `.cursor/mcp.json` in a project, or to `~/.cursor/mcp.json` to use it in every project:
+
+```json
+{
+  "mcpServers": {
+    "ekubo": {
+      "url": "https://mcp.ekubo.org/mcp"
+    }
+  }
+}
+```
+
 ### Other MCP clients
 
 For clients that accept remote MCP servers in a local configuration file, add:
@@ -60,7 +95,7 @@ For clients that accept remote MCP servers in a local configuration file, add:
 }
 ```
 
-Most clients also accept it from the command line. For example, Claude Code uses `claude mcp add --transport http ekubo https://mcp.ekubo.org/mcp`.
+`https://mcp.ekubo.org/mcp` serves every tool. To load only Ekubo's core tools (tokens, quotes, pools, positions), use `https://mcp.ekubo.org/mcp/ekubo` in any of the snippets above. Both accept the same calls for the tools they share, and `GET https://mcp.ekubo.org/` lists every endpoint and the protocols it serves.
 
 ## What it can do
 
