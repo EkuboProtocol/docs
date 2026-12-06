@@ -17,7 +17,7 @@ const url = (/** @type {string} */ value) => new URL(path(value), site).href;
 const blogPost = (/** @type {string} */ slug) =>
   new URL(site).hostname === "ekubo.org"
     ? `/blog/${slug}/`
-    : `https://blog.ekubo.org/${slug}/`;
+    : `https://ekubo.org/blog/${slug}/`;
 
 export default defineConfig({
   site,
