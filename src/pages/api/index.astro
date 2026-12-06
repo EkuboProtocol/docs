@@ -1,5 +1,7 @@
 ---
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+
+const openapi = `${import.meta.env.BASE_URL}openapi/`;
 ---
 
 <StarlightPage
@@ -14,13 +16,18 @@ import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
   hasSidebar={false}
 >
   <p class="api-intro">
-    Download the <a href="/openapi/ekubo.json">Ekubo API</a> and
-    {" "}<a href="/openapi/quoter.json">Quoter API</a> OpenAPI documents.
+    Download the <a href={`${openapi}ekubo.json`}>Ekubo API</a> and
+    {" "}<a href={`${openapi}quoter.json`}>Quoter API</a> OpenAPI documents.
   </p>
 
   <span id="quoter" class="api-spec-anchor" aria-hidden="true"></span>
   <div class="api-reference-frame">
-    <div id="scalar-reference" aria-label="Interactive API reference"></div>
+    <div
+      id="scalar-reference"
+      aria-label="Interactive API reference"
+      data-openapi={openapi}
+    >
+    </div>
   </div>
 
   <noscript>
@@ -43,13 +50,13 @@ import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
           {
             title: "Ekubo API",
             slug: "ekubo",
-            url: "/openapi/ekubo.json",
+            url: `${container.dataset.openapi}ekubo.json`,
             default: true,
           },
           {
             title: "Quoter API",
             slug: "quoter",
-            url: "/openapi/quoter.json",
+            url: `${container.dataset.openapi}quoter.json`,
           },
         ],
         theme: "default",

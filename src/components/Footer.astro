@@ -1,11 +1,14 @@
 ---
 import DefaultFooter from "@astrojs/starlight/components/Footer.astro";
+
+// Under ekubo.org/docs/ the home page and blog are on the same site.
+const onEkubo = Astro.site?.hostname === "ekubo.org";
 ---
 
 <DefaultFooter />
 <nav aria-label="Ekubo properties" class="property-links">
-  <a href="https://ekubo.org">Home</a>
-  <a href="https://blog.ekubo.org">Blog</a>
+  <a href={onEkubo ? "/" : "https://ekubo.org"}>Home</a>
+  <a href={onEkubo ? "/blog/" : "https://blog.ekubo.org"}>Blog</a>
   <a href="https://discord.ekubo.org">Discord</a>
   <a href="https://github.com/EkuboProtocol">GitHub</a>
   <a href="https://x.com/EkuboProtocol">X</a>

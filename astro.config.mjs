@@ -3,11 +3,28 @@ import sitemap from "@astrojs/sitemap";
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
 import starlightLlmsTxt from "starlight-llms-txt";
+import rehypeBaseLinks, { withBase } from "./src/plugins/rehype-base-links.mjs";
+
+// docs.ekubo.org by default. ekubo.org builds the same pages under its /docs/
+// path with DOCS_SITE=https://ekubo.org DOCS_BASE=/docs/.
+const site = process.env.DOCS_SITE ?? "https://docs.ekubo.org";
+const base = (process.env.DOCS_BASE ?? "/").replace(/\/?$/, "/");
+/** A path on this site, with the base path. */
+const path = (/** @type {string} */ value) => withBase(value, base);
+/** An absolute URL on this site. */
+const url = (/** @type {string} */ value) => new URL(path(value), site).href;
+/** A blog post, on ekubo.org when the docs are. */
+const blogPost = (/** @type {string} */ slug) =>
+  new URL(site).hostname === "ekubo.org"
+    ? `/blog/${slug}/`
+    : `https://blog.ekubo.org/${slug}/`;
 
 export default defineConfig({
-  site: "https://docs.ekubo.org",
+  site,
+  base,
   output: "static",
   trailingSlash: "always",
+  markdown: { rehypePlugins: [[rehypeBaseLinks, { base }]] },
   integrations: [
     sitemap(),
     starlight({
@@ -30,7 +47,7 @@ export default defineConfig({
           tag: "link",
           attrs: {
             rel: "preload",
-            href: "/fonts/suisse-intl-400.f6cfafea4909.woff2",
+            href: path("/fonts/suisse-intl-400.f6cfafea4909.woff2"),
             as: "font",
             type: "font/woff2",
             crossorigin: "anonymous",
@@ -40,7 +57,7 @@ export default defineConfig({
           tag: "link",
           attrs: {
             rel: "preload",
-            href: "/fonts/suisse-intl-600.480cfa8f0417.woff2",
+            href: path("/fonts/suisse-intl-600.480cfa8f0417.woff2"),
             as: "font",
             type: "font/woff2",
             crossorigin: "anonymous",
@@ -51,7 +68,7 @@ export default defineConfig({
           attrs: {
             rel: "alternate",
             type: "text/plain",
-            href: "/llms.txt",
+            href: path("/llms.txt"),
             title: "LLM documentation index",
           },
         },
@@ -130,43 +147,45 @@ export default defineConfig({
           optionalLinks: [
             {
               label: "Compare swap quotes with an AI agent",
-              url: "https://docs.ekubo.org/integration-guides/compare-swap-quotes-with-an-agent/",
+              url: url(
+                "/integration-guides/compare-swap-quotes-with-an-agent/",
+              ),
               description:
                 "Indicative, read-only EVM quote comparison; execution is a separate continuation",
             },
             {
               label: "Migrate a Uniswap v3 integration",
-              url: "https://docs.ekubo.org/integration-guides/migrating-from-uniswap-v3/",
+              url: url("/integration-guides/migrating-from-uniswap-v3/"),
               description:
                 "Evaluate EVM semantic differences and new-adapter work; not a drop-in replacement",
             },
             {
               label: "Ekubo vs Uniswap v4",
-              url: "https://docs.ekubo.org/comparisons/ekubo-vs-uniswap-v4/",
+              url: url("/comparisons/ekubo-vs-uniswap-v4/"),
               description:
                 "EVM singleton design, extensions and hooks, fees, ticks, licensing, and when Uniswap v4 fits better",
             },
             {
               label: "Gas for multi-pool swaps",
-              url: "https://docs.ekubo.org/comparisons/multi-pool-swap-gas/",
+              url: url("/comparisons/multi-pool-swap-gas/"),
               description:
                 "Measured one- to three-pool route gas on Ethereum for Ekubo, Uniswap v4 and v3, and when gas is not decisive",
             },
             {
               label: "TWAMM and TWAP orders",
-              url: "https://docs.ekubo.org/comparisons/twamm-and-twap-orders/",
+              url: url("/comparisons/twamm-and-twap-orders/"),
               description:
                 "Ekubo TWAMM compared with CoW Protocol TWAP orders and Fraxswap for gradual EVM trades, with each design's limits",
             },
             {
               label: "Concentrated liquidity ranges",
-              url: "https://docs.ekubo.org/comparisons/concentrated-liquidity-ranges/",
+              url: url("/comparisons/concentrated-liquidity-ranges/"),
               description:
                 "Tick size, tick spacing, mint gas and protocol fees on Ekubo, Uniswap v3 and v4, with a worked ETH/USDC example",
             },
             {
               label: "AI tools for developers",
-              url: "https://docs.ekubo.org/integration-guides/ai-tools/",
+              url: url("/integration-guides/ai-tools/"),
               description:
                 "Reusable developer skills and the EVM extension lock/forward/settle workflow",
             },
@@ -178,19 +197,19 @@ export default defineConfig({
             },
             {
               label: "Ekubo API OpenAPI 3.1",
-              url: "https://docs.ekubo.org/openapi/ekubo.json",
+              url: url("/openapi/ekubo.json"),
               description:
                 "Machine-readable snapshot used to generate the API reference",
             },
             {
               label: "Quoter API OpenAPI 3.1",
-              url: "https://docs.ekubo.org/openapi/quoter.json",
+              url: url("/openapi/quoter.json"),
               description:
                 "Machine-readable snapshot used to generate the quoter reference",
             },
             {
               label: "Interactive API reference",
-              url: "https://docs.ekubo.org/api/",
+              url: url("/api/"),
               description:
                 "Search both APIs, inspect schemas and examples, and test requests",
             },
@@ -249,7 +268,7 @@ export default defineConfig({
               items: [
                 {
                   label: "Compared to Uniswap v4 hooks",
-                  link: "https://blog.ekubo.org/ekubo-extensions-vs-uniswap-v4-hooks/",
+                  link: blogPost("ekubo-extensions-vs-uniswap-v4-hooks"),
                 },
               ],
             },

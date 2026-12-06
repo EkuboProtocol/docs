@@ -37,3 +37,15 @@ jobs:
       - name: Type check
         if: ${{ !cancelled() }}
         run: bun run check
+
+      # The same pages build for docs.ekubo.org and for ekubo.org/docs/.
+      - name: Links on docs.ekubo.org
+        if: ${{ !cancelled() }}
+        run: bun run build && bun run check:links
+
+      - name: Links under ekubo.org/docs/
+        if: ${{ !cancelled() }}
+        env:
+          DOCS_SITE: https://ekubo.org
+          DOCS_BASE: /docs/
+        run: bun run build && bun run check:links

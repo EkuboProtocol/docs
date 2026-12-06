@@ -14,9 +14,9 @@ The server is **non-custodial and read-only with respect to keys**. It never hol
 
 ## Task guides
 
-[Compare swap quotes with an AI agent](https://docs.ekubo.org/integration-guides/compare-swap-quotes-with-an-agent/) walks through indicative, read-only EVM quote comparison. Execution is a separate continuation.
+[Compare swap quotes with an AI agent](/integration-guides/compare-swap-quotes-with-an-agent/) walks through indicative, read-only EVM quote comparison. Execution is a separate continuation.
 
-[Migrate a Uniswap v3 integration](https://docs.ekubo.org/integration-guides/migrating-from-uniswap-v3/) maps the semantic differences and adapter work needed to integrate Ekubo on EVM chains. Plan for a new adapter rather than a drop-in replacement.
+[Migrate a Uniswap v3 integration](/integration-guides/migrating-from-uniswap-v3/) maps the semantic differences and adapter work needed to integrate Ekubo on EVM chains. Plan for a new adapter rather than a drop-in replacement.
 
 ## Connecting
 

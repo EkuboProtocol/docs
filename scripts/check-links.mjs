@@ -11,18 +11,29 @@ async function walk(directory) {
   return files;
 }
 
+// With DOCS_BASE=/docs/, pages are built to serve under that path, and a
+// link outside it must be one of the host site's own pages.
+const base = (process.env.DOCS_BASE ?? "/").replace(/\/?$/, "/");
+const hostPages = /^\/(?:blog\/.*)?$/;
+
 const htmlFiles = (await walk("dist")).filter((file) => file.endsWith(".html"));
 const failures = [];
 
 for (const sourceFile of htmlFiles) {
   const html = await readFile(sourceFile, "utf8");
-  const sourcePath = `/${sourceFile.replace(/^dist\//, "").replace(/index\.html$/, "")}`;
+  const sourcePath = `${base}${sourceFile.replace(/^dist\//, "").replace(/index\.html$/, "")}`;
   for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
     const value = match[1];
     if (/^(?:https?:|mailto:|tel:|data:|javascript:)/.test(value)) continue;
 
     const url = new URL(value, `https://docs.ekubo.org${sourcePath}`);
     let target = decodeURIComponent(url.pathname);
+    if (!target.startsWith(base)) {
+      if (!hostPages.test(target))
+        failures.push(`${sourcePath} -> ${value} (outside ${base})`);
+      continue;
+    }
+    target = `/${target.slice(base.length)}`;
     if (target.endsWith("/")) target += "index.html";
     else if (!target.split("/").at(-1)?.includes(".")) target += "/index.html";
     const targetFile = join("dist", target.replace(/^\//, ""));
