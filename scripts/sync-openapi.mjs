@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { access, mkdir, writeFile } from "node:fs/promises";
 
 const specs = [
   {
@@ -33,11 +33,25 @@ for (const { name, url, expectedTitle } of specs) {
   const response = await fetch(url, {
     headers: { accept: "application/json" },
     signal: AbortSignal.timeout(30_000),
-  });
-  if (!response.ok)
-    throw new Error(
-      `Could not download ${name} OpenAPI document: HTTP ${response.status}`,
-    );
+  }).catch((error) => error);
+  if (!(response instanceof Response) || !response.ok) {
+    const reason =
+      response instanceof Response ? `HTTP ${response.status}` : response;
+    // The last snapshot is committed. An API that is briefly down or rate
+    // limited should not stop every site that includes these pages from
+    // building; the next build picks up any change.
+    const snapshot = `public/openapi/${name}.json`;
+    if (
+      await access(snapshot).then(
+        () => true,
+        () => false,
+      )
+    ) {
+      console.warn(`Kept the committed ${name} OpenAPI snapshot: ${reason}`);
+      continue;
+    }
+    throw new Error(`Could not download ${name} OpenAPI document: ${reason}`);
+  }
 
   const document = await response.json();
   if (document.openapi !== "3.1.0")

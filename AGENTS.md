@@ -2,6 +2,8 @@
 
 Static Astro Starlight source for [docs.ekubo.org](https://docs.ekubo.org). Pages are Markdown with YAML front matter; `astro.config.mjs` defines navigation, and `src/pages/api/index.astro` renders the unified OpenAPI reference. This source repository is public, and so is everything built into `dist/`.
 
+The same pages also build for `https://ekubo.org/docs/` (`DOCS_SITE=https://ekubo.org DOCS_BASE=/docs/`). Link to another page or a file in `public/` with a root-relative path such as `/wallet/approvals/`; the build adds the base path. Never write `https://docs.ekubo.org/...` for a page on this site. In a component, prefix paths with `import.meta.env.BASE_URL`.
+
 Treat everything pushed here as published: commit messages, branch names, pull requests, and file contents. Keep internal tracker identifiers, task titles, and coordination notes out of all of them. If your local branch name carries an internal identifier, keep it locally and push under a neutral, descriptive name, for example `git push origin HEAD:refs/heads/docs/<topic>`.
 
 ## The cardinal rule: verify against code, not prose
