@@ -32,7 +32,12 @@ export default defineConfig({
       description:
         "Documentation for Ekubo Protocol users, integrators, and developers.",
       favicon: "/favicon.svg",
-      customCss: ["./src/styles/fonts.css", "./src/styles/custom.css"],
+      // ekubo.org's colours and type, from the interface's shared tokens:
+      // its build passes their Starlight theme in DOCS_THEME_CSS.
+      customCss: [
+        ...(process.env.DOCS_THEME_CSS ? [process.env.DOCS_THEME_CSS] : []),
+        "./src/styles/custom.css",
+      ],
       components: {
         SiteTitle: "./src/components/SiteTitle.astro",
         ThemeSelect: "./src/components/ThemeToggle.astro",
@@ -43,26 +48,6 @@ export default defineConfig({
       },
       head: [
         { tag: "meta", attrs: { name: "theme-color", content: "#661cc4" } },
-        {
-          tag: "link",
-          attrs: {
-            rel: "preload",
-            href: path("/fonts/suisse-intl-400.f6cfafea4909.woff2"),
-            as: "font",
-            type: "font/woff2",
-            crossorigin: "anonymous",
-          },
-        },
-        {
-          tag: "link",
-          attrs: {
-            rel: "preload",
-            href: path("/fonts/suisse-intl-600.480cfa8f0417.woff2"),
-            as: "font",
-            type: "font/woff2",
-            crossorigin: "anonymous",
-          },
-        },
         {
           tag: "link",
           attrs: {

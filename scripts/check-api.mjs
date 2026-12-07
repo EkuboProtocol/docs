@@ -132,10 +132,10 @@ for (const scheme of ["light", "dark"]) {
       code: getComputedStyle(document.querySelector("code") ?? document.body)
         .fontFamily,
     }));
-    if (!styles.body.includes("Suisse Intl"))
-      failures.push(`${scheme}: body is not using Suisse Intl`);
-    if (!styles.code.includes("Suisse Intl Mono"))
-      failures.push(`${scheme}: code is not using Suisse Intl Mono`);
+    if (!styles.body.includes("Geist Variable"))
+      failures.push(`${scheme}: body is not using Geist`);
+    if (!styles.code.includes("Geist Mono Variable"))
+      failures.push(`${scheme}: code is not using Geist Mono`);
 
     if ((await page.locator("html").getAttribute("data-theme")) !== scheme)
       failures.push(`${scheme}: API reference did not follow the system theme`);
