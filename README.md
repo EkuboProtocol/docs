@@ -18,6 +18,10 @@ bun run preview
 
 The build also regenerates `public/_redirects` from `scripts/legacy-routes.mjs`. `bun run check:legacy` verifies that every page from the previous GitBook site still has a built route and that its file-path and moved-page URL variants redirect to the canonical location.
 
+## Theme
+
+ekubo.org builds these pages with its own colours and type: its build passes a Starlight theme made from the site's shared design tokens as `DOCS_THEME_CSS`, the path of a CSS file that `astro.config.mjs` adds before `src/styles/custom.css`. Without it the pages use Starlight's default theme, which is fine for writing. Keep colours and fonts out of this repository; `custom.css` holds layout only and reads Starlight's variables. `bun run check:theme` and `bun run check:api` expect a build with the theme.
+
 ## Content
 
 Every page requires `title` and `description` front matter. The path under `src/content/docs/` becomes its public URL; `index.md` represents its directory root.
