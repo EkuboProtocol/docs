@@ -139,7 +139,7 @@ const legacyTargetOverrides = {
   "reference/ekubo-api/endpoints.md": "/api/",
   "reference/quoter-api.md": "/api/#quoter",
   "concepts/extensions-vs-v4-hooks.md":
-    "https://blog.ekubo.org/ekubo-extensions-vs-uniswap-v4-hooks/",
+    "https://ekubo.org/blog/ekubo-extensions-vs-uniswap-v4-hooks/",
 };
 
 export function isExternalTarget(target) {
