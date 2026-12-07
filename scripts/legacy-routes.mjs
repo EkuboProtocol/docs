@@ -87,6 +87,10 @@ export const retiredRoutes = {
   "about-ekubo/roadmap": "/about-ekubo/vision/",
   "introduction/features": "/about-ekubo/features/",
   features: "/about-ekubo/features/",
+  // GitBook's About Ekubo section index; search results still link it.
+  "about-ekubo": "/about-ekubo/features/",
+  "about-ekubo/README": "/about-ekubo/features/",
+  "about-ekubo/readme": "/about-ekubo/features/",
 
   faq: "/",
   "about-ekubo/faq": "/",
