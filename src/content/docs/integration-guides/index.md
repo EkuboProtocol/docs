@@ -15,6 +15,10 @@ Every interaction with Ekubo goes through the Core singleton's [`lock` callback 
 
 To route trades through Ekubo pools you need to simulate swaps off-chain. The easiest path is the [Quoter API](/api/#quoter), which returns block-pinned split routes ready to execute. To compute quotes yourself, use the [SDKs](/integration-guides/sdks/) — the Rust SDK implements every pool type and extension — or see [Price representation](/reference/price-representation/) and [Pool math](/reference/pool-math/) to implement the math directly. Remember that pools with [extensions](/concepts/extensions/) can modify swap behavior; see the [Aggregators guide](/integration-guides/aggregators/) for how to handle them safely.
 
+## Sell or buy gradually with TWAMM orders
+
+To sell or buy a token over hours, days or months as one on-chain order, use Ekubo's TWAMM. [TWAMM orders on EVM](/integration-guides/twamm-orders/) covers placing, collecting from and cancelling orders through the Orders contract, the valid time grid and native ETH, with a runnable simulation.
+
 ## Embed swap or add liquidity in your site
 
 The [Ekubo widget](/integration-guides/embedding/) puts the swap or add-liquidity flow for one pool on your page, inside an iframe that uses your page's wallet connection.
@@ -25,7 +29,7 @@ The open source [indexer](https://github.com/EkuboProtocol/indexer) ingests Ekub
 
 ## Connect an AI agent
 
-The public [MCP server](/products/mcp-server/) at `mcp.ekubo.org` exposes quoting, pool and position data, and unsigned execution plans to any MCP-capable agent. [Compare swap quotes with an AI agent](/integration-guides/compare-swap-quotes-with-an-agent/) walks through token resolution, base units, and a read-only quote comparison with a runnable script.
+The public [MCP server](/products/mcp-server/) at `mcp.ekubo.org` exposes quoting, pool and position data, and unsigned execution plans to any MCP-capable agent. [Compare swap quotes with an AI agent](/integration-guides/compare-swap-quotes-with-an-agent/) walks through token resolution, base units, and a read-only quote comparison with a runnable script. [Manage LP positions with the MCP server](/integration-guides/manage-lp-positions-with-mcp/) covers the LP-bot workflow, monitoring and preparing fee collection and withdrawals for Ekubo and Uniswap v3/v4 positions.
 
 ## Move from Uniswap v3
 

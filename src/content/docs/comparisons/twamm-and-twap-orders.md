@@ -27,7 +27,7 @@ CoW Protocol facts are from its [TWAP orders](https://docs.cow.fi/cow-protocol/c
 
 An Ekubo order sells one token of a pair at a constant rate between a start and an end time. Orders on both sides of the same pool are netted against each other, and only the imbalance is swapped against the pool's liquidity, so volume that nets pays no swap fee. Pending virtual orders run before any swap, position update or fee collection on the pool ([`TWAMM.sol`][e-before]), and anyone can trigger them ([`lockAndExecuteVirtualOrders`][e-execute]). In practice that means at most once per block. Placing, reducing and collecting an order go through the [`Orders`][e-orders] contract, which [`forward`s](/comparisons/ekubo-vs-uniswap-v4/#extensions-and-hooks) the order into the extension; reducing an order is [`decreaseSaleRate`][e-decrease].
 
-The TWAMM extension shares one address on every [supported EVM chain](/reference/contracts/evm-v3/#shared-deterministic-deployments) and also exists on Starknet. For the app flow see [Dollar-cost average orders](/user-guides/dollar-cost-average-orders/).
+The TWAMM extension shares one address on every [supported EVM chain](/reference/contracts/evm-v3/#shared-deterministic-deployments) and also exists on Starknet. For the app flow see [Dollar-cost average orders](/user-guides/dollar-cost-average-orders/); to integrate orders in code, see [TWAMM orders on EVM](/integration-guides/twamm-orders/).
 
 ## Limits of Ekubo's TWAMM
 

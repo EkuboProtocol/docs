@@ -16,6 +16,8 @@ The server is **non-custodial and read-only with respect to keys**. It never hol
 
 [Compare swap quotes with an AI agent](/integration-guides/compare-swap-quotes-with-an-agent/) walks through indicative, read-only EVM quote comparison. Execution is a separate continuation.
 
+[Manage LP positions with the MCP server](/integration-guides/manage-lp-positions-with-mcp/) lists and monitors Ekubo and Uniswap v3/v4 positions and prepares fee collection and withdrawals, the workflow an LP bot needs.
+
 [Migrate a Uniswap v3 integration](/integration-guides/migrating-from-uniswap-v3/) maps the semantic differences and adapter work needed to integrate Ekubo on EVM chains. Plan for a new adapter rather than a drop-in replacement.
 
 ## Connecting

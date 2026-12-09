@@ -56,9 +56,15 @@ Shared math and protocol encoding utilities, with **no runtime dependencies**. I
 - **Pool key and protocol encoding** for EVM
 - **Chain constants** — `EVM_MIN_TICK` / `EVM_MAX_TICK` (±88,722,835), `EVM_MAX_TICK_SPACING`, `EVM_MIN_SQRT_RATIO` / `EVM_MAX_SQRT_RATIO`, and the Starknet equivalents (±88,722,883)
 
-:::note
-`@ekubo/sdk` is published as an alpha. Pin an exact version, and expect the surface to change before a stable release.
-:::
+### Production use
+
+The `0.0.x` version number means the package's API is not frozen, not that its math is experimental. `@ekubo/sdk@0.0.10` is the version that the [Ekubo interface](https://ekubo.org) and the [Ekubo MCP server](/products/mcp-server/) pin exactly, and the [Ekubo API](/api/) depends on it. It was downloaded about 25,800 times from npm in the 30 days to 8 December 2026. It has no runtime dependencies and is MIT licensed.
+
+In practice:
+
+- **Pin an exact version** (`npm install --save-exact @ekubo/sdk@0.0.10`). A later `0.0.x` release may rename or change functions without a major-version bump.
+- **You do not need it to find a route.** The [Quoter API](/api/#quoter) selects pools and splits for you on EVM chains and on Starknet (chain ID `23448594291968334`) and returns the route to execute. Use the SDK when you need the math yourself, for example to size a position or check a price.
+- **TWAMM order IDs:** in `0.0.10`, `deriveEvmTwammOrderTokenId` returns only the upper 128 bits of the hash, which does not match the IDs the deployed Orders managers mint. Compute the full `uint256` as described in [TWAMM orders on EVM](/integration-guides/twamm-orders/#order-ids).
 
 ## TypeScript: `@ekubo/yul-router-sdk`
 

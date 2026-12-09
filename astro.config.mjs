@@ -139,6 +139,24 @@ export default defineConfig({
                 "Indicative, read-only EVM quote comparison; execution is a separate continuation",
             },
             {
+              label: "TWAMM orders on EVM",
+              url: url("/integration-guides/twamm-orders/"),
+              description:
+                "Place, read, collect from and cancel TWAMM (DCA) orders from code: Orders contract, order key, valid time grid, native ETH, runnable simulation",
+            },
+            {
+              label: "Manage LP positions with the MCP server",
+              url: url("/integration-guides/manage-lp-positions-with-mcp/"),
+              description:
+                "LP bot workflow for Ekubo and Uniswap v3/v4 positions: list, read current fees and principal, prepare fee collection and withdrawals",
+            },
+            {
+              label: "SDKs",
+              url: url("/integration-guides/sdks/"),
+              description:
+                "Rust and TypeScript SDKs, and what the 0.0.x version of @ekubo/sdk means for production use",
+            },
+            {
               label: "Migrate a Uniswap v3 integration",
               url: url("/integration-guides/migrating-from-uniswap-v3/"),
               description:
@@ -306,6 +324,10 @@ export default defineConfig({
             },
             { label: "Swapping", slug: "integration-guides/swapping" },
             { label: "Yul Router", slug: "integration-guides/yul-router" },
+            {
+              label: "TWAMM orders on EVM",
+              slug: "integration-guides/twamm-orders",
+            },
             { label: "Aggregators", slug: "integration-guides/aggregators" },
             {
               label: "Embedding the widget",
@@ -322,6 +344,10 @@ export default defineConfig({
             {
               label: "Compare swap quotes with an agent",
               slug: "integration-guides/compare-swap-quotes-with-an-agent",
+            },
+            {
+              label: "Manage LP positions with MCP",
+              slug: "integration-guides/manage-lp-positions-with-mcp",
             },
             {
               label: "Migrating from Uniswap v3",

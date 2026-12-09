@@ -39,7 +39,7 @@ Note that the price you receive on your DCA orders is heavily dependent on the l
 
 ## Creating DCA orders
 
-You can place DCA orders in the [interface](https://ekubo.org/dca).
+You can place DCA orders in the [interface](https://ekubo.org/dca). To place and manage them from code on EVM chains, see [TWAMM orders on EVM](/integration-guides/twamm-orders/).
 
 DCA orders pay fees when the orders are imbalanced: you pay swap fees to liquidity providers of the pool on which you placed the order to swap your tokens, depending on how one-sided the orders are. Volume that nets directly against opposing orders pays no swap fee. Stopping or decreasing an order is free.
 
