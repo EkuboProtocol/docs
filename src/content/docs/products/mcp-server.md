@@ -95,7 +95,7 @@ For clients that accept remote MCP servers in a local configuration file, add:
 }
 ```
 
-`https://mcp.ekubo.org/mcp` serves every tool. To load only Ekubo's core tools (tokens, quotes, pools, positions), use `https://mcp.ekubo.org/mcp/ekubo` in any of the snippets above. Both accept the same calls for the tools they share, and `GET https://mcp.ekubo.org/` lists every endpoint and the protocols it serves.
+`https://mcp.ekubo.org/mcp` serves every tool. For a smaller tool list, connect one protocol at a time: `https://mcp.ekubo.org/mcp/ekubo` has Ekubo's 20 core tools (tokens, swap and bridge quotes, pools, LP positions, transfers and rewards), and `https://mcp.ekubo.org/mcp/ekubo-advanced` has TWAMM orders, auctions and pool administration. To combine protocols on one connection, use `https://mcp.ekubo.org/mcp?protocols=ekubo+ekubo-advanced`. Tools behave the same on every endpoint, and `GET https://mcp.ekubo.org/` lists each endpoint with its tools. Safe multisig tools are not bundled: connect `https://mcp.ekubo.org/mcp/safe` as a separate server.
 
 ## What it can do
 
