@@ -1,7 +1,8 @@
 ---
 description: >-
   Connect an AI agent to Ekubo: quotes, pool and position data, and unsigned
-  execution plans for Ekubo, Aave, Morpho, Sky, Lido, Merkl, and Aerodrome over the Model
+  execution plans for Ekubo, Uniswap, Curve, Aave, Morpho, Sky, Lido, Merkl,
+  and Aerodrome, plus MoonPay and Coinbase on- and off-ramps, over the Model
   Context Protocol
 title: "MCP server"
 ---
