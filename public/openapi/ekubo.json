@@ -163,14 +163,20 @@
                           "symbol": {
                             "type": "string",
                             "minLength": 1,
-                            "maxLength": 32,
-                            "description": "Symbol for the token"
+                            "maxLength": 65,
+                            "description": "Token symbol, or the raw hex word for an unrenderable Launchy symbol"
                           },
                           "decimals": {
                             "type": "integer",
                             "minimum": 0,
                             "maximum": 78,
                             "description": "The number of decimals used for display of token balances"
+                          },
+                          "multiplier": {
+                            "type": "string",
+                            "pattern": "^\\d+(\\.\\d+)?$",
+                            "description": "Display scale applied next to decimals, as an exact decimal string: one token (10^decimals raw units) is shown as this many units. Read from the token contract's uiMultiplier(), with a scheduled change applied from its effectiveAt(), such as a stock token's split ratio and compounded dividends. Amounts, prices and supplies elsewhere in the API stay per raw token: multiply an amount by it and divide a price by it to show them. \"1\" for tokens without one.",
+                            "example": "1"
                           },
                           "address": {
                             "type": "string",
@@ -190,11 +196,24 @@
                               "null"
                             ],
                             "minimum": 0,
-                            "description": "The total supply of the token"
+                            "description": "The total supply of the token in units of 10^decimals raw units, before the multiplier"
                           },
                           "logo_url": {
-                            "type": "string",
+                            "type": [
+                              "string",
+                              "null"
+                            ],
                             "format": "uri"
+                          },
+                          "tags": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "launchy"
+                              ]
+                            },
+                            "description": "Canonical launch origin, not verification or visibility. Omitted when no origin is known."
                           },
                           "usd_price": {
                             "type": [
@@ -202,7 +221,7 @@
                               "null"
                             ],
                             "minimum": 0,
-                            "description": "The USD price for one unit of the token"
+                            "description": "The USD price for one unit of the token (10^decimals raw units), before the multiplier"
                           },
                           "bridgeInfos": {
                             "type": [
@@ -275,6 +294,7 @@
                           "name",
                           "symbol",
                           "decimals",
+                          "multiplier",
                           "address",
                           "visibility_priority",
                           "sort_order",
@@ -302,14 +322,20 @@
                           "symbol": {
                             "type": "string",
                             "minLength": 1,
-                            "maxLength": 32,
-                            "description": "Symbol for the token"
+                            "maxLength": 65,
+                            "description": "Token symbol, or the raw hex word for an unrenderable Launchy symbol"
                           },
                           "decimals": {
                             "type": "integer",
                             "minimum": 0,
                             "maximum": 78,
                             "description": "The number of decimals used for display of token balances"
+                          },
+                          "multiplier": {
+                            "type": "string",
+                            "pattern": "^\\d+(\\.\\d+)?$",
+                            "description": "Display scale applied next to decimals, as an exact decimal string: one token (10^decimals raw units) is shown as this many units. Read from the token contract's uiMultiplier(), with a scheduled change applied from its effectiveAt(), such as a stock token's split ratio and compounded dividends. Amounts, prices and supplies elsewhere in the API stay per raw token: multiply an amount by it and divide a price by it to show them. \"1\" for tokens without one.",
+                            "example": "1"
                           },
                           "address": {
                             "type": "string",
@@ -329,11 +355,24 @@
                               "null"
                             ],
                             "minimum": 0,
-                            "description": "The total supply of the token"
+                            "description": "The total supply of the token in units of 10^decimals raw units, before the multiplier"
                           },
                           "logo_url": {
-                            "type": "string",
+                            "type": [
+                              "string",
+                              "null"
+                            ],
                             "format": "uri"
+                          },
+                          "tags": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "launchy"
+                              ]
+                            },
+                            "description": "Canonical launch origin, not verification or visibility. Omitted when no origin is known."
                           },
                           "bridgeInfos": {
                             "type": [
@@ -406,6 +445,7 @@
                           "name",
                           "symbol",
                           "decimals",
+                          "multiplier",
                           "address",
                           "visibility_priority",
                           "sort_order",
@@ -491,14 +531,20 @@
                       "symbol": {
                         "type": "string",
                         "minLength": 1,
-                        "maxLength": 32,
-                        "description": "Symbol for the token"
+                        "maxLength": 65,
+                        "description": "Token symbol, or the raw hex word for an unrenderable Launchy symbol"
                       },
                       "decimals": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 78,
                         "description": "The number of decimals used for display of token balances"
+                      },
+                      "multiplier": {
+                        "type": "string",
+                        "pattern": "^\\d+(\\.\\d+)?$",
+                        "description": "Display scale applied next to decimals, as an exact decimal string: one token (10^decimals raw units) is shown as this many units. Read from the token contract's uiMultiplier(), with a scheduled change applied from its effectiveAt(), such as a stock token's split ratio and compounded dividends. Amounts, prices and supplies elsewhere in the API stay per raw token: multiply an amount by it and divide a price by it to show them. \"1\" for tokens without one.",
+                        "example": "1"
                       },
                       "address": {
                         "type": "string",
@@ -518,11 +564,24 @@
                           "null"
                         ],
                         "minimum": 0,
-                        "description": "The total supply of the token"
+                        "description": "The total supply of the token in units of 10^decimals raw units, before the multiplier"
                       },
                       "logo_url": {
-                        "type": "string",
+                        "type": [
+                          "string",
+                          "null"
+                        ],
                         "format": "uri"
+                      },
+                      "tags": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "launchy"
+                          ]
+                        },
+                        "description": "Canonical launch origin, not verification or visibility. Omitted when no origin is known."
                       },
                       "usd_price": {
                         "type": [
@@ -530,7 +589,7 @@
                           "null"
                         ],
                         "minimum": 0,
-                        "description": "The USD price for one unit of the token"
+                        "description": "The USD price for one unit of the token (10^decimals raw units), before the multiplier"
                       },
                       "bridgeInfos": {
                         "type": [
@@ -603,6 +662,7 @@
                       "name",
                       "symbol",
                       "decimals",
+                      "multiplier",
                       "address",
                       "visibility_priority",
                       "sort_order",
@@ -880,14 +940,20 @@
                     "symbol": {
                       "type": "string",
                       "minLength": 1,
-                      "maxLength": 32,
-                      "description": "Symbol for the token"
+                      "maxLength": 65,
+                      "description": "Token symbol, or the raw hex word for an unrenderable Launchy symbol"
                     },
                     "decimals": {
                       "type": "integer",
                       "minimum": 0,
                       "maximum": 78,
                       "description": "The number of decimals used for display of token balances"
+                    },
+                    "multiplier": {
+                      "type": "string",
+                      "pattern": "^\\d+(\\.\\d+)?$",
+                      "description": "Display scale applied next to decimals, as an exact decimal string: one token (10^decimals raw units) is shown as this many units. Read from the token contract's uiMultiplier(), with a scheduled change applied from its effectiveAt(), such as a stock token's split ratio and compounded dividends. Amounts, prices and supplies elsewhere in the API stay per raw token: multiply an amount by it and divide a price by it to show them. \"1\" for tokens without one.",
+                      "example": "1"
                     },
                     "address": {
                       "type": "string",
@@ -907,11 +973,24 @@
                         "null"
                       ],
                       "minimum": 0,
-                      "description": "The total supply of the token"
+                      "description": "The total supply of the token in units of 10^decimals raw units, before the multiplier"
                     },
                     "logo_url": {
-                      "type": "string",
+                      "type": [
+                        "string",
+                        "null"
+                      ],
                       "format": "uri"
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "launchy"
+                        ]
+                      },
+                      "description": "Canonical launch origin, not verification or visibility. Omitted when no origin is known."
                     },
                     "usd_price": {
                       "type": [
@@ -919,7 +998,7 @@
                         "null"
                       ],
                       "minimum": 0,
-                      "description": "The USD price for one unit of the token"
+                      "description": "The USD price for one unit of the token (10^decimals raw units), before the multiplier"
                     },
                     "bridgeInfos": {
                       "type": [
@@ -992,6 +1071,7 @@
                     "name",
                     "symbol",
                     "decimals",
+                    "multiplier",
                     "address",
                     "visibility_priority",
                     "sort_order",
@@ -2056,6 +2136,11 @@
                                 "symbol": {
                                   "type": "string"
                                 },
+                                "multiplier": {
+                                  "type": "string",
+                                  "description": "UI multiplier of the symbol's tokens, as an exact decimal string, the same as the multiplier of /tokens. Tokens that share a symbol but not a multiplier have one entry each. Multiply amount by it to show it in display units",
+                                  "example": "1"
+                                },
                                 "usd": {
                                   "type": "array",
                                   "items": {
@@ -2068,11 +2153,12 @@
                                   "items": {
                                     "type": "number"
                                   },
-                                  "description": "Token amount on each date, in whole tokens"
+                                  "description": "Token amount on each date, in whole tokens (10^decimals raw units), before the multiplier"
                                 }
                               },
                               "required": [
                                 "symbol",
+                                "multiplier",
                                 "usd",
                                 "amount"
                               ]
@@ -2422,6 +2508,11 @@
                                 "symbol": {
                                   "type": "string"
                                 },
+                                "multiplier": {
+                                  "type": "string",
+                                  "description": "UI multiplier of the symbol's tokens, as an exact decimal string, the same as the multiplier of /tokens. Tokens that share a symbol but not a multiplier have one entry each. Multiply amount by it to show it in display units",
+                                  "example": "1"
+                                },
                                 "usd": {
                                   "type": "array",
                                   "items": {
@@ -2434,11 +2525,12 @@
                                   "items": {
                                     "type": "number"
                                   },
-                                  "description": "Token amount on each date, in whole tokens"
+                                  "description": "Token amount on each date, in whole tokens (10^decimals raw units), before the multiplier"
                                 }
                               },
                               "required": [
                                 "symbol",
+                                "multiplier",
                                 "usd",
                                 "amount"
                               ]
@@ -2893,6 +2985,11 @@
                                 "symbol": {
                                   "type": "string"
                                 },
+                                "multiplier": {
+                                  "type": "string",
+                                  "description": "UI multiplier of the symbol's tokens, as an exact decimal string, the same as the multiplier of /tokens. Tokens that share a symbol but not a multiplier have one entry each. Multiply amount by it to show it in display units",
+                                  "example": "1"
+                                },
                                 "usd": {
                                   "type": "array",
                                   "items": {
@@ -2905,11 +3002,12 @@
                                   "items": {
                                     "type": "number"
                                   },
-                                  "description": "Token amount on each date, in whole tokens"
+                                  "description": "Token amount on each date, in whole tokens (10^decimals raw units), before the multiplier"
                                 }
                               },
                               "required": [
                                 "symbol",
+                                "multiplier",
                                 "usd",
                                 "amount"
                               ]
@@ -3352,6 +3450,11 @@
                                 "symbol": {
                                   "type": "string"
                                 },
+                                "multiplier": {
+                                  "type": "string",
+                                  "description": "UI multiplier of the symbol's tokens, as an exact decimal string, the same as the multiplier of /tokens. Tokens that share a symbol but not a multiplier have one entry each. Multiply amount by it to show it in display units",
+                                  "example": "1"
+                                },
                                 "usd": {
                                   "type": "array",
                                   "items": {
@@ -3364,11 +3467,12 @@
                                   "items": {
                                     "type": "number"
                                   },
-                                  "description": "Token amount on each date, in whole tokens"
+                                  "description": "Token amount on each date, in whole tokens (10^decimals raw units), before the multiplier"
                                 }
                               },
                               "required": [
                                 "symbol",
+                                "multiplier",
                                 "usd",
                                 "amount"
                               ]
@@ -3739,6 +3843,80 @@
         }
       }
     },
+    "/merkl/native-apr": {
+      "get": {
+        "tags": [
+          "Stats"
+        ],
+        "summary": "Get Ekubo fee APR for live Merkl opportunities",
+        "description": "Annualizes indexed trailing 24-hour pool fees over USD market depth (full TVL on Robinhood Chain). Excludes Merkl incentives. Omits opportunities without a verified pool, both token prices, or positive liquidity.",
+        "operationId": "get_GetMerklNativeApr",
+        "responses": {
+          "200": {
+            "description": "Ekubo fee APR by Merkl opportunity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "enum": [
+                          "Ekubo Fee APR"
+                        ]
+                      },
+                      "opportunityId": {
+                        "type": "string",
+                        "pattern": "^\\d+$",
+                        "description": "Merkl's internal opportunity ID, as a decimal string"
+                      },
+                      "timestamp": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "Calculation time in Unix seconds"
+                      },
+                      "value": {
+                        "type": "number",
+                        "minimum": 0,
+                        "description": "APR in percentage points (5.5 means 5.5%)"
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "opportunityId",
+                      "timestamp",
+                      "value"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request parameters are invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected server error occurred",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/tokens/{chainId}/{tokenAddress}/price-history": {
       "get": {
         "tags": [
@@ -4077,7 +4255,7 @@
           "Prices"
         ],
         "summary": "Get price history",
-        "description": "Get the VWAP-based price history for the given pair",
+        "description": "Get the VWAP-based price history for the given pair. When both `start` and `end` are given, the range is widened to whole intervals (counted from 2000-01-01 UTC), so the first and last buckets are complete and the response's `start` and `end` report the widened range.",
         "operationId": "get_GetPairPriceHistory",
         "parameters": [
           {
@@ -4293,7 +4471,7 @@
           "Prices"
         ],
         "summary": "Get pair OHLC price history",
-        "description": "Returns open, high, low, close and volume candles for a pair, aggregated across every pool of that pair. Prices are the prices swaps actually executed at, so the four values carry their traditional meaning, and dust swaps are excluded so a negligible trade cannot set a candle's open or close. Buckets in which nothing traded are omitted rather than carried forward, so every candle returned describes real trading. Prices are expressed in the quote token's smallest unit per the base token's smallest unit, so a client holding the two token decimals must scale them for display.",
+        "description": "Returns open, high, low, close and volume candles for a pair, aggregated across every pool of that pair. Prices are the prices swaps actually executed at, so the four values carry their traditional meaning, and dust swaps are excluded so a negligible trade cannot set a candle's open or close. Buckets in which nothing traded are omitted rather than carried forward, so every candle returned describes real trading. Prices are expressed in the quote token's smallest unit per the base token's smallest unit, so a client holding the two token decimals must scale them for display. When both `start` and `end` are given, the range is widened to whole intervals (counted from 2000-01-01 UTC), so the first and last buckets are complete and the response's `start` and `end` report the widened range.",
         "operationId": "get_GetPairOhlcHistory",
         "parameters": [
           {
@@ -11349,6 +11527,2460 @@
         }
       }
     },
+    "/launches": {
+      "get": {
+        "tags": [
+          "Launches"
+        ],
+        "operationId": "get_ListLaunches",
+        "summary": "List supported zero-seed launches across chains, with status, owner and creator filters, ordering and market aggregates",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "required": false,
+            "name": "chainId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "trading",
+                "upcoming"
+              ],
+              "default": "all"
+            },
+            "required": false,
+            "name": "status",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^0x[a-fA-F0-9]+$",
+                  "description": "A hexadecimal number"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\d+$",
+                  "description": "A decimal number"
+                }
+              ],
+              "title": "Address",
+              "description": "An address on the specified blockchain network"
+            },
+            "required": false,
+            "description": "An address on the specified blockchain network",
+            "name": "owner",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^0x[a-fA-F0-9]+$",
+                  "description": "A hexadecimal number"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\d+$",
+                  "description": "A decimal number"
+                }
+              ],
+              "title": "Address",
+              "description": "An address on the specified blockchain network"
+            },
+            "required": false,
+            "description": "An address on the specified blockchain network",
+            "name": "creator",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "market_cap",
+                "volume",
+                "sold_share",
+                "trade_count",
+                "created"
+              ],
+              "default": "market_cap",
+              "description": "Descending, over every launch matching the filters before offset and limit; ties newest first. market_cap and volume rank launches with a USD value first, by USD, then the rest by whole quote units (raw / 10^decimals); created is newest first"
+            },
+            "required": false,
+            "description": "Descending, over every launch matching the filters before offset and limit; ties newest first. market_cap and volume rank launches with a USD value first, by USD, then the rest by whole quote units (raw / 10^decimals); created is newest first",
+            "name": "order_by",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 100000,
+              "default": 0
+            },
+            "required": false,
+            "name": "offset",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indexed zero-seed launch data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema_version": {
+                      "type": "string",
+                      "enum": [
+                        "zero-seed-launch-api/v7"
+                      ]
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "schema_version": {
+                            "type": "string",
+                            "enum": [
+                              "zero-seed-launch-api/v7"
+                            ]
+                          },
+                          "chain_id": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]*)$"
+                          },
+                          "pool_id": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-f]{64}$"
+                          },
+                          "pool_key": {
+                            "type": "object",
+                            "properties": {
+                              "core_address": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{40}$"
+                              },
+                              "token0": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{40}$"
+                              },
+                              "token1": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{40}$"
+                              },
+                              "config": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{64}$"
+                              },
+                              "fee": {
+                                "type": "string",
+                                "enum": [
+                                  "0"
+                                ]
+                              },
+                              "tick_spacing": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0
+                              },
+                              "extension": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{40}$"
+                              }
+                            },
+                            "required": [
+                              "core_address",
+                              "token0",
+                              "token1",
+                              "config",
+                              "fee",
+                              "tick_spacing",
+                              "extension"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "token": {
+                            "type": "object",
+                            "properties": {
+                              "address": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{40}$"
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "symbol": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "decimals": {
+                                "type": "number",
+                                "enum": [
+                                  18
+                                ]
+                              }
+                            },
+                            "required": [
+                              "address",
+                              "name",
+                              "symbol",
+                              "decimals"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "quote_token": {
+                            "type": "object",
+                            "properties": {
+                              "address": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{40}$"
+                              },
+                              "name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "symbol": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "decimals": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "minimum": 0,
+                                "maximum": 255
+                              },
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "native",
+                                  "erc20"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "address",
+                              "name",
+                              "symbol",
+                              "decimals",
+                              "kind"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "launch_token_is_token1": {
+                            "type": "boolean"
+                          },
+                          "controller": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-f]{40}$"
+                          },
+                          "creator": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-f]{40}$"
+                          },
+                          "owner": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-f]{40}$"
+                          },
+                          "logo_url": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "LaunchCreated.logoUrl exactly as emitted; null when empty or not valid UTF-8. Untrusted: never fetched or rewritten here"
+                          },
+                          "parameters": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{64}$"
+                              },
+                              "symbol": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{64}$"
+                              },
+                              "supply": {
+                                "type": "string",
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "quote_token": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{40}$"
+                              },
+                              "ask_tick": {
+                                "type": "string",
+                                "pattern": "^(0|-?[1-9][0-9]*)$"
+                              },
+                              "upper_tick": {
+                                "type": "string",
+                                "pattern": "^(0|-?[1-9][0-9]*)$"
+                              },
+                              "trading_start": {
+                                "type": "string",
+                                "maxLength": 20,
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "decay_rate_x32": {
+                                "type": "string",
+                                "maxLength": 20,
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "initial_fee": {
+                                "type": "string",
+                                "maxLength": 20,
+                                "pattern": "^(0|[1-9][0-9]*)$",
+                                "description": "Q0.64 fee rate as a canonical decimal uint64 (0 to 18446744073709551615): the fee fraction is value / 2^64"
+                              },
+                              "final_fee": {
+                                "type": "string",
+                                "maxLength": 20,
+                                "pattern": "^(0|[1-9][0-9]*)$",
+                                "description": "Q0.64 fee rate as a canonical decimal uint64 (0 to 18446744073709551615): the fee fraction is value / 2^64"
+                              },
+                              "salt": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{64}$"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "symbol",
+                              "supply",
+                              "quote_token",
+                              "ask_tick",
+                              "upper_tick",
+                              "trading_start",
+                              "decay_rate_x32",
+                              "initial_fee",
+                              "final_fee",
+                              "salt"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "range": {
+                            "type": "object",
+                            "properties": {
+                              "tick_spacing": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0
+                              },
+                              "aligned_ask_tick": {
+                                "type": "integer"
+                              },
+                              "aligned_upper_tick": {
+                                "type": "integer"
+                              },
+                              "pool_tick_lower": {
+                                "type": "integer"
+                              },
+                              "pool_tick_upper": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "tick_spacing",
+                              "aligned_ask_tick",
+                              "aligned_upper_tick",
+                              "pool_tick_lower",
+                              "pool_tick_upper"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "supply": {
+                            "type": "object",
+                            "properties": {
+                              "requested": {
+                                "type": "string",
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "installed": {
+                                "type": "string",
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "sink": {
+                                "type": "string",
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "sink_holder": {
+                                "type": "string",
+                                "enum": [
+                                  "0x0000000000000000000000000000000000000000"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "requested",
+                              "installed",
+                              "sink",
+                              "sink_holder"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "trading_start": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "upcoming",
+                              "trading"
+                            ],
+                            "description": "upcoming while evaluated_at < trading_start, else trading"
+                          },
+                          "fee_schedule": {
+                            "type": "object",
+                            "properties": {
+                              "trading_start": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "initial_fee": {
+                                "type": "string",
+                                "maxLength": 20,
+                                "pattern": "^(0|[1-9][0-9]*)$",
+                                "description": "Q0.64 fee rate as a canonical decimal uint64 (0 to 18446744073709551615): the fee fraction is value / 2^64"
+                              },
+                              "final_fee": {
+                                "type": "string",
+                                "maxLength": 20,
+                                "pattern": "^(0|[1-9][0-9]*)$",
+                                "description": "Q0.64 fee rate as a canonical decimal uint64 (0 to 18446744073709551615): the fee fraction is value / 2^64"
+                              },
+                              "decay_rate_x32": {
+                                "type": "string",
+                                "maxLength": 20,
+                                "pattern": "^(0|[1-9][0-9]*)$",
+                                "description": "decayRateX32: unsigned Q32.32 ticks per second as a canonical decimal uint64; 0 keeps initial_fee"
+                              },
+                              "half_life_seconds": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{6}$",
+                                "description": "Half-life of the excess over the floor, seconds with 6 decimals (floored); null for rate 0. Display only"
+                              },
+                              "saturation_elapsed_seconds": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "pattern": "^(0|[1-9][0-9]*)$",
+                                "description": "floor(381061679028371455 / decay_rate_x32): after this many seconds the fee is exactly final_fee; null for rate 0"
+                              },
+                              "phase": {
+                                "type": "string",
+                                "enum": [
+                                  "before_trading_start",
+                                  "decaying",
+                                  "at_floor",
+                                  "constant"
+                                ]
+                              },
+                              "fee_rate": {
+                                "type": "string",
+                                "maxLength": 20,
+                                "pattern": "^(0|[1-9][0-9]*)$",
+                                "description": "Q0.64 fee rate as a canonical decimal uint64 (0 to 18446744073709551615): the fee fraction is value / 2^64"
+                              },
+                              "evaluated_at": {
+                                "type": "integer",
+                                "minimum": 0
+                              }
+                            },
+                            "required": [
+                              "trading_start",
+                              "initial_fee",
+                              "final_fee",
+                              "decay_rate_x32",
+                              "half_life_seconds",
+                              "saturation_elapsed_seconds",
+                              "phase",
+                              "fee_rate",
+                              "evaluated_at"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "market": {
+                            "type": "object",
+                            "properties": {
+                              "price_tick": {
+                                "type": "integer"
+                              },
+                              "price_x128": {
+                                "type": "string",
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "market_cap": {
+                                "type": "string",
+                                "pattern": "^(0|[1-9][0-9]*)$",
+                                "description": "floor(price * totalSupply) in raw quote units; totalSupply includes the sink"
+                              },
+                              "market_cap_usd": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{6}$",
+                                "description": "market_cap / 10^quote decimals * the indexed quote USD price, rounded to 6 decimals; null when the quote has no indexed price or no known decimals"
+                              },
+                              "raised": {
+                                "type": "string",
+                                "pattern": "^(0|[1-9][0-9]*)$",
+                                "description": "Quote held by the launch pool (buyers' net input)"
+                              },
+                              "sold": {
+                                "type": "string",
+                                "pattern": "^(0|[1-9][0-9]*)$",
+                                "description": "installed - launch tokens left in the pool"
+                              },
+                              "sold_share": {
+                                "type": "string",
+                                "pattern": "^[01]\\.[0-9]{18}$",
+                                "description": "sold / installed, 18 decimals, floored"
+                              },
+                              "trade_count": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "description": "LaunchSwapped events of the launch, zero fills included"
+                              },
+                              "volume": {
+                                "type": "string",
+                                "pattern": "^(0|[1-9][0-9]*)$",
+                                "description": "Sum of |quote delta| over every LaunchSwapped of the launch, buys and sells, fee-inclusive, in raw quote base units"
+                              },
+                              "volume_usd": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{6}$",
+                                "description": "volume / 10^quote decimals * the indexed quote USD price, rounded to 6 decimals; null exactly when market_cap_usd is"
+                              }
+                            },
+                            "required": [
+                              "price_tick",
+                              "price_x128",
+                              "market_cap",
+                              "market_cap_usd",
+                              "raised",
+                              "sold",
+                              "sold_share",
+                              "trade_count",
+                              "volume",
+                              "volume_usd"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "created": {
+                            "type": "object",
+                            "properties": {
+                              "block_number": {
+                                "type": "string",
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "block_hash": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{64}$"
+                              },
+                              "block_time": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "event_id": {
+                                "type": "string",
+                                "pattern": "^(0|-?[1-9][0-9]*)$"
+                              },
+                              "transaction_index": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "event_index": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "transaction_hash": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{64}$"
+                              }
+                            },
+                            "required": [
+                              "block_number",
+                              "block_hash",
+                              "block_time",
+                              "event_id",
+                              "transaction_index",
+                              "event_index",
+                              "transaction_hash"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "as_of": {
+                            "type": "object",
+                            "properties": {
+                              "block_number": {
+                                "type": "string",
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "block_hash": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{64}$"
+                              },
+                              "block_time": {
+                                "type": "integer",
+                                "minimum": 0
+                              }
+                            },
+                            "required": [
+                              "block_number",
+                              "block_hash",
+                              "block_time"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "schema_version",
+                          "chain_id",
+                          "pool_id",
+                          "pool_key",
+                          "token",
+                          "quote_token",
+                          "launch_token_is_token1",
+                          "controller",
+                          "creator",
+                          "owner",
+                          "logo_url",
+                          "parameters",
+                          "range",
+                          "supply",
+                          "trading_start",
+                          "status",
+                          "fee_schedule",
+                          "market",
+                          "created",
+                          "as_of"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "totals": {
+                      "type": "object",
+                      "properties": {
+                        "all": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "trading": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "upcoming": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "all",
+                        "trading",
+                        "upcoming"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "aggregates": {
+                      "type": "object",
+                      "properties": {
+                        "launch_count": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "trade_count": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "by_quote": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "chain_id": {
+                                "type": "string",
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "quote_token": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{40}$"
+                              },
+                              "launch_count": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "trade_count": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "volume": {
+                                "type": "string",
+                                "pattern": "^(0|[1-9][0-9]*)$",
+                                "description": "Sum of market.volume, raw quote units"
+                              },
+                              "market_cap": {
+                                "type": "string",
+                                "pattern": "^(0|[1-9][0-9]*)$",
+                                "description": "Sum of market.market_cap, raw quote units"
+                              },
+                              "usd_priced": {
+                                "type": "boolean",
+                                "description": "The quote has an indexed USD price and known decimals"
+                              },
+                              "volume_usd": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{6}$"
+                              },
+                              "market_cap_usd": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{6}$"
+                              }
+                            },
+                            "required": [
+                              "chain_id",
+                              "quote_token",
+                              "launch_count",
+                              "trade_count",
+                              "volume",
+                              "market_cap",
+                              "usd_priced",
+                              "volume_usd",
+                              "market_cap_usd"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "usd": {
+                          "type": "object",
+                          "properties": {
+                            "volume": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{6}$",
+                              "description": "Sum of market.volume_usd over priced launches; null when none is priced"
+                            },
+                            "market_cap": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{6}$",
+                              "description": "Sum of market.market_cap_usd over priced launches; null when none is priced"
+                            },
+                            "priced_launch_count": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "excluded_launch_count": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "description": "Launches left out of the USD sums because their quote has no indexed price"
+                            }
+                          },
+                          "required": [
+                            "volume",
+                            "market_cap",
+                            "priced_launch_count",
+                            "excluded_launch_count"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "launch_count",
+                        "trade_count",
+                        "by_quote",
+                        "usd"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Over every launch matching all filters (the set total counts), not one page. by_quote is ordered by chain_id, then quote_token"
+                    },
+                    "next_offset": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "exclusiveMinimum": 0
+                    },
+                    "evaluated_at": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "heads": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "block_number": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]*)$"
+                          },
+                          "block_hash": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-f]{64}$"
+                          },
+                          "block_time": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "chain_id": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]*)$"
+                          }
+                        },
+                        "required": [
+                          "block_number",
+                          "block_hash",
+                          "block_time",
+                          "chain_id"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "schema_version",
+                    "data",
+                    "total",
+                    "totals",
+                    "aggregates",
+                    "next_offset",
+                    "evaluated_at",
+                    "heads"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request parameters are invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected server error occurred",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The indexed head is missing, inconsistent or stale",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/launches/{chainId}/{poolId}/claims": {
+      "get": {
+        "tags": [
+          "Launches"
+        ],
+        "operationId": "get_ListLaunchClaims",
+        "summary": "List creator fee claims, one row per claim (extension event, periphery owner and recipient)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "required": true,
+            "name": "chainId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^0x[a-fA-F0-9]+$",
+                  "description": "A hexadecimal number"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\d+$",
+                  "description": "A decimal number"
+                }
+              ],
+              "title": "Numeric",
+              "description": "A number represented in hexadecimal or decimal"
+            },
+            "required": true,
+            "description": "A number represented in hexadecimal or decimal",
+            "name": "poolId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "after_event_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indexed zero-seed launch data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema_version": {
+                      "type": "string",
+                      "enum": [
+                        "zero-seed-launch-api/v7"
+                      ]
+                    },
+                    "chain_id": {
+                      "type": "string",
+                      "pattern": "^(0|[1-9][0-9]*)$"
+                    },
+                    "pool_id": {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-f]{64}$"
+                    },
+                    "next_cursor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "as_of": {
+                      "type": "object",
+                      "properties": {
+                        "block_number": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "block_hash": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-f]{64}$"
+                        },
+                        "block_time": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "block_number",
+                        "block_hash",
+                        "block_time"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "event": {
+                            "type": "object",
+                            "properties": {
+                              "block_number": {
+                                "type": "string",
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "block_hash": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{64}$"
+                              },
+                              "block_time": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "event_id": {
+                                "type": "string",
+                                "pattern": "^(0|-?[1-9][0-9]*)$"
+                              },
+                              "transaction_index": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "event_index": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "transaction_hash": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{64}$"
+                              }
+                            },
+                            "required": [
+                              "block_number",
+                              "block_hash",
+                              "block_time",
+                              "event_id",
+                              "transaction_index",
+                              "event_index",
+                              "transaction_hash"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "payout_event_id": {
+                            "type": "string",
+                            "pattern": "^(0|-?[1-9][0-9]*)$"
+                          },
+                          "owner": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-f]{40}$"
+                          },
+                          "recipient": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-f]{40}$"
+                          },
+                          "launch_token_amount": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]*)$"
+                          },
+                          "quote_token_amount": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]*)$"
+                          }
+                        },
+                        "required": [
+                          "event",
+                          "payout_event_id",
+                          "owner",
+                          "recipient",
+                          "launch_token_amount",
+                          "quote_token_amount"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "totals": {
+                      "type": "object",
+                      "properties": {
+                        "launch_token": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "quote_token": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        }
+                      },
+                      "required": [
+                        "launch_token",
+                        "quote_token"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "schema_version",
+                    "chain_id",
+                    "pool_id",
+                    "next_cursor",
+                    "as_of",
+                    "data",
+                    "totals"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request parameters are invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected server error occurred",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The indexed head is missing, inconsistent or stale",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/launches/{chainId}/{poolId}/owners": {
+      "get": {
+        "tags": [
+          "Launches"
+        ],
+        "operationId": "get_ListLaunchOwners",
+        "summary": "List the creation owner and every later ownership transfer",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "required": true,
+            "name": "chainId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^0x[a-fA-F0-9]+$",
+                  "description": "A hexadecimal number"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\d+$",
+                  "description": "A decimal number"
+                }
+              ],
+              "title": "Numeric",
+              "description": "A number represented in hexadecimal or decimal"
+            },
+            "required": true,
+            "description": "A number represented in hexadecimal or decimal",
+            "name": "poolId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "after_event_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indexed zero-seed launch data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema_version": {
+                      "type": "string",
+                      "enum": [
+                        "zero-seed-launch-api/v7"
+                      ]
+                    },
+                    "chain_id": {
+                      "type": "string",
+                      "pattern": "^(0|[1-9][0-9]*)$"
+                    },
+                    "pool_id": {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-f]{64}$"
+                    },
+                    "next_cursor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "as_of": {
+                      "type": "object",
+                      "properties": {
+                        "block_number": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "block_hash": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-f]{64}$"
+                        },
+                        "block_time": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "block_number",
+                        "block_hash",
+                        "block_time"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "event": {
+                            "type": "object",
+                            "properties": {
+                              "block_number": {
+                                "type": "string",
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "block_hash": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{64}$"
+                              },
+                              "block_time": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "event_id": {
+                                "type": "string",
+                                "pattern": "^(0|-?[1-9][0-9]*)$"
+                              },
+                              "transaction_index": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "event_index": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "transaction_hash": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{64}$"
+                              }
+                            },
+                            "required": [
+                              "block_number",
+                              "block_hash",
+                              "block_time",
+                              "event_id",
+                              "transaction_index",
+                              "event_index",
+                              "transaction_hash"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "previous_owner": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "pattern": "^0x[0-9a-f]{40}$"
+                          },
+                          "new_owner": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-f]{40}$"
+                          }
+                        },
+                        "required": [
+                          "event",
+                          "previous_owner",
+                          "new_owner"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "schema_version",
+                    "chain_id",
+                    "pool_id",
+                    "next_cursor",
+                    "as_of",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request parameters are invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected server error occurred",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The indexed head is missing, inconsistent or stale",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/launches/{chainId}/{poolId}/swaps": {
+      "get": {
+        "tags": [
+          "Launches"
+        ],
+        "operationId": "get_ListLaunchSwaps",
+        "summary": "List swaps; forwarding lockers are contracts, not users",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "required": true,
+            "name": "chainId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^0x[a-fA-F0-9]+$",
+                  "description": "A hexadecimal number"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\d+$",
+                  "description": "A decimal number"
+                }
+              ],
+              "title": "Numeric",
+              "description": "A number represented in hexadecimal or decimal"
+            },
+            "required": true,
+            "description": "A number represented in hexadecimal or decimal",
+            "name": "poolId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "after_event_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indexed zero-seed launch data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema_version": {
+                      "type": "string",
+                      "enum": [
+                        "zero-seed-launch-api/v7"
+                      ]
+                    },
+                    "chain_id": {
+                      "type": "string",
+                      "pattern": "^(0|[1-9][0-9]*)$"
+                    },
+                    "pool_id": {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-f]{64}$"
+                    },
+                    "next_cursor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "as_of": {
+                      "type": "object",
+                      "properties": {
+                        "block_number": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "block_hash": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-f]{64}$"
+                        },
+                        "block_time": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "block_number",
+                        "block_hash",
+                        "block_time"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "event": {
+                            "type": "object",
+                            "properties": {
+                              "block_number": {
+                                "type": "string",
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "block_hash": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{64}$"
+                              },
+                              "block_time": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "event_id": {
+                                "type": "string",
+                                "pattern": "^(0|-?[1-9][0-9]*)$"
+                              },
+                              "transaction_index": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "event_index": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "transaction_hash": {
+                                "type": "string",
+                                "pattern": "^0x[0-9a-f]{64}$"
+                              }
+                            },
+                            "required": [
+                              "block_number",
+                              "block_hash",
+                              "block_time",
+                              "event_id",
+                              "transaction_index",
+                              "event_index",
+                              "transaction_hash"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "forwarding_locker": {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-f]{40}$"
+                          },
+                          "direction": {
+                            "type": "string",
+                            "enum": [
+                              "buy",
+                              "sell",
+                              "zero_fill"
+                            ]
+                          },
+                          "launch_token_delta": {
+                            "type": "string",
+                            "pattern": "^(0|-?[1-9][0-9]*)$"
+                          },
+                          "quote_token_delta": {
+                            "type": "string",
+                            "pattern": "^(0|-?[1-9][0-9]*)$"
+                          },
+                          "fee_rate": {
+                            "type": "string",
+                            "maxLength": 20,
+                            "pattern": "^(0|[1-9][0-9]*)$",
+                            "description": "Q0.64 fee rate as a canonical decimal uint64 (0 to 18446744073709551615): the fee fraction is value / 2^64"
+                          },
+                          "fee_amount": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]*)$"
+                          },
+                          "fee_asset": {
+                            "type": "string",
+                            "enum": [
+                              "launch_token",
+                              "quote_token"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "event",
+                          "forwarding_locker",
+                          "direction",
+                          "launch_token_delta",
+                          "quote_token_delta",
+                          "fee_rate",
+                          "fee_amount",
+                          "fee_asset"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "schema_version",
+                    "chain_id",
+                    "pool_id",
+                    "next_cursor",
+                    "as_of",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request parameters are invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected server error occurred",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The indexed head is missing, inconsistent or stale",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/launches/{chainId}/{poolId}": {
+      "get": {
+        "tags": [
+          "Launches"
+        ],
+        "operationId": "get_GetLaunch",
+        "summary": "Get a supported launch and separate principal/creator ledgers",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "required": true,
+            "name": "chainId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^0x[a-fA-F0-9]+$",
+                  "description": "A hexadecimal number"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\d+$",
+                  "description": "A decimal number"
+                }
+              ],
+              "title": "Numeric",
+              "description": "A number represented in hexadecimal or decimal"
+            },
+            "required": true,
+            "description": "A number represented in hexadecimal or decimal",
+            "name": "poolId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indexed zero-seed launch data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema_version": {
+                      "type": "string",
+                      "enum": [
+                        "zero-seed-launch-api/v7"
+                      ]
+                    },
+                    "chain_id": {
+                      "type": "string",
+                      "pattern": "^(0|[1-9][0-9]*)$"
+                    },
+                    "pool_id": {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-f]{64}$"
+                    },
+                    "pool_key": {
+                      "type": "object",
+                      "properties": {
+                        "core_address": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-f]{40}$"
+                        },
+                        "token0": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-f]{40}$"
+                        },
+                        "token1": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-f]{40}$"
+                        },
+                        "config": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-f]{64}$"
+                        },
+                        "fee": {
+                          "type": "string",
+                          "enum": [
+                            "0"
+                          ]
+                        },
+                        "tick_spacing": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0
+                        },
+                        "extension": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-f]{40}$"
+                        }
+                      },
+                      "required": [
+                        "core_address",
+                        "token0",
+                        "token1",
+                        "config",
+                        "fee",
+                        "tick_spacing",
+                        "extension"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "token": {
+                      "type": "object",
+                      "properties": {
+                        "address": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-f]{40}$"
+                        },
+                        "name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "symbol": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "decimals": {
+                          "type": "number",
+                          "enum": [
+                            18
+                          ]
+                        }
+                      },
+                      "required": [
+                        "address",
+                        "name",
+                        "symbol",
+                        "decimals"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "quote_token": {
+                      "type": "object",
+                      "properties": {
+                        "address": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-f]{40}$"
+                        },
+                        "name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "symbol": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "decimals": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "native",
+                            "erc20"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "address",
+                        "name",
+                        "symbol",
+                        "decimals",
+                        "kind"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "launch_token_is_token1": {
+                      "type": "boolean"
+                    },
+                    "controller": {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-f]{40}$"
+                    },
+                    "creator": {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-f]{40}$"
+                    },
+                    "owner": {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-f]{40}$"
+                    },
+                    "logo_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "LaunchCreated.logoUrl exactly as emitted; null when empty or not valid UTF-8. Untrusted: never fetched or rewritten here"
+                    },
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-f]{64}$"
+                        },
+                        "symbol": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-f]{64}$"
+                        },
+                        "supply": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "quote_token": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-f]{40}$"
+                        },
+                        "ask_tick": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]*)$"
+                        },
+                        "upper_tick": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]*)$"
+                        },
+                        "trading_start": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "decay_rate_x32": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "initial_fee": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$",
+                          "description": "Q0.64 fee rate as a canonical decimal uint64 (0 to 18446744073709551615): the fee fraction is value / 2^64"
+                        },
+                        "final_fee": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$",
+                          "description": "Q0.64 fee rate as a canonical decimal uint64 (0 to 18446744073709551615): the fee fraction is value / 2^64"
+                        },
+                        "salt": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-f]{64}$"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "symbol",
+                        "supply",
+                        "quote_token",
+                        "ask_tick",
+                        "upper_tick",
+                        "trading_start",
+                        "decay_rate_x32",
+                        "initial_fee",
+                        "final_fee",
+                        "salt"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "range": {
+                      "type": "object",
+                      "properties": {
+                        "tick_spacing": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0
+                        },
+                        "aligned_ask_tick": {
+                          "type": "integer"
+                        },
+                        "aligned_upper_tick": {
+                          "type": "integer"
+                        },
+                        "pool_tick_lower": {
+                          "type": "integer"
+                        },
+                        "pool_tick_upper": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "tick_spacing",
+                        "aligned_ask_tick",
+                        "aligned_upper_tick",
+                        "pool_tick_lower",
+                        "pool_tick_upper"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "supply": {
+                      "type": "object",
+                      "properties": {
+                        "requested": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "installed": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "sink": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "sink_holder": {
+                          "type": "string",
+                          "enum": [
+                            "0x0000000000000000000000000000000000000000"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "requested",
+                        "installed",
+                        "sink",
+                        "sink_holder"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "trading_start": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "upcoming",
+                        "trading"
+                      ],
+                      "description": "upcoming while evaluated_at < trading_start, else trading"
+                    },
+                    "fee_schedule": {
+                      "type": "object",
+                      "properties": {
+                        "trading_start": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "initial_fee": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$",
+                          "description": "Q0.64 fee rate as a canonical decimal uint64 (0 to 18446744073709551615): the fee fraction is value / 2^64"
+                        },
+                        "final_fee": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$",
+                          "description": "Q0.64 fee rate as a canonical decimal uint64 (0 to 18446744073709551615): the fee fraction is value / 2^64"
+                        },
+                        "decay_rate_x32": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$",
+                          "description": "decayRateX32: unsigned Q32.32 ticks per second as a canonical decimal uint64; 0 keeps initial_fee"
+                        },
+                        "half_life_seconds": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{6}$",
+                          "description": "Half-life of the excess over the floor, seconds with 6 decimals (floored); null for rate 0. Display only"
+                        },
+                        "saturation_elapsed_seconds": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "pattern": "^(0|[1-9][0-9]*)$",
+                          "description": "floor(381061679028371455 / decay_rate_x32): after this many seconds the fee is exactly final_fee; null for rate 0"
+                        },
+                        "phase": {
+                          "type": "string",
+                          "enum": [
+                            "before_trading_start",
+                            "decaying",
+                            "at_floor",
+                            "constant"
+                          ]
+                        },
+                        "fee_rate": {
+                          "type": "string",
+                          "maxLength": 20,
+                          "pattern": "^(0|[1-9][0-9]*)$",
+                          "description": "Q0.64 fee rate as a canonical decimal uint64 (0 to 18446744073709551615): the fee fraction is value / 2^64"
+                        },
+                        "evaluated_at": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "trading_start",
+                        "initial_fee",
+                        "final_fee",
+                        "decay_rate_x32",
+                        "half_life_seconds",
+                        "saturation_elapsed_seconds",
+                        "phase",
+                        "fee_rate",
+                        "evaluated_at"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "market": {
+                      "type": "object",
+                      "properties": {
+                        "price_tick": {
+                          "type": "integer"
+                        },
+                        "price_x128": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "market_cap": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]*)$",
+                          "description": "floor(price * totalSupply) in raw quote units; totalSupply includes the sink"
+                        },
+                        "market_cap_usd": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{6}$",
+                          "description": "market_cap / 10^quote decimals * the indexed quote USD price, rounded to 6 decimals; null when the quote has no indexed price or no known decimals"
+                        },
+                        "raised": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]*)$",
+                          "description": "Quote held by the launch pool (buyers' net input)"
+                        },
+                        "sold": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]*)$",
+                          "description": "installed - launch tokens left in the pool"
+                        },
+                        "sold_share": {
+                          "type": "string",
+                          "pattern": "^[01]\\.[0-9]{18}$",
+                          "description": "sold / installed, 18 decimals, floored"
+                        },
+                        "trade_count": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "description": "LaunchSwapped events of the launch, zero fills included"
+                        },
+                        "volume": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]*)$",
+                          "description": "Sum of |quote delta| over every LaunchSwapped of the launch, buys and sells, fee-inclusive, in raw quote base units"
+                        },
+                        "volume_usd": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{6}$",
+                          "description": "volume / 10^quote decimals * the indexed quote USD price, rounded to 6 decimals; null exactly when market_cap_usd is"
+                        }
+                      },
+                      "required": [
+                        "price_tick",
+                        "price_x128",
+                        "market_cap",
+                        "market_cap_usd",
+                        "raised",
+                        "sold",
+                        "sold_share",
+                        "trade_count",
+                        "volume",
+                        "volume_usd"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "created": {
+                      "type": "object",
+                      "properties": {
+                        "block_number": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "block_hash": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-f]{64}$"
+                        },
+                        "block_time": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "event_id": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]*)$"
+                        },
+                        "transaction_index": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "event_index": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "transaction_hash": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-f]{64}$"
+                        }
+                      },
+                      "required": [
+                        "block_number",
+                        "block_hash",
+                        "block_time",
+                        "event_id",
+                        "transaction_index",
+                        "event_index",
+                        "transaction_hash"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "as_of": {
+                      "type": "object",
+                      "properties": {
+                        "block_number": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "block_hash": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-f]{64}$"
+                        },
+                        "block_time": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "block_number",
+                        "block_hash",
+                        "block_time"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "principal": {
+                      "type": "object",
+                      "properties": {
+                        "position_id": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-f]{64}$"
+                        },
+                        "liquidity": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        },
+                        "locked": {
+                          "type": "boolean",
+                          "enum": [
+                            true
+                          ]
+                        },
+                        "withdrawable": {
+                          "type": "boolean",
+                          "enum": [
+                            false
+                          ]
+                        },
+                        "pool_reserves": {
+                          "type": "object",
+                          "properties": {
+                            "launch_token": {
+                              "type": "string",
+                              "pattern": "^(0|[1-9][0-9]*)$"
+                            },
+                            "quote_token": {
+                              "type": "string",
+                              "pattern": "^(0|[1-9][0-9]*)$"
+                            }
+                          },
+                          "required": [
+                            "launch_token",
+                            "quote_token"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "position_id",
+                        "liquidity",
+                        "locked",
+                        "withdrawable",
+                        "pool_reserves"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "fee_ledger": {
+                      "type": "object",
+                      "properties": {
+                        "holder": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-f]{40}$"
+                        },
+                        "launch_token": {
+                          "type": "object",
+                          "properties": {
+                            "accrued": {
+                              "type": "string",
+                              "pattern": "^(0|[1-9][0-9]*)$"
+                            },
+                            "claimed": {
+                              "type": "string",
+                              "pattern": "^(0|[1-9][0-9]*)$"
+                            },
+                            "unclaimed": {
+                              "type": "string",
+                              "pattern": "^(0|[1-9][0-9]*)$"
+                            }
+                          },
+                          "required": [
+                            "accrued",
+                            "claimed",
+                            "unclaimed"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "quote_token": {
+                          "type": "object",
+                          "properties": {
+                            "accrued": {
+                              "type": "string",
+                              "pattern": "^(0|[1-9][0-9]*)$"
+                            },
+                            "claimed": {
+                              "type": "string",
+                              "pattern": "^(0|[1-9][0-9]*)$"
+                            },
+                            "unclaimed": {
+                              "type": "string",
+                              "pattern": "^(0|[1-9][0-9]*)$"
+                            }
+                          },
+                          "required": [
+                            "accrued",
+                            "claimed",
+                            "unclaimed"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "swap_count": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "claim_count": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "owner_change_count": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0
+                        },
+                        "last_event_id": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]*)$"
+                        }
+                      },
+                      "required": [
+                        "holder",
+                        "launch_token",
+                        "quote_token",
+                        "swap_count",
+                        "claim_count",
+                        "owner_change_count",
+                        "last_event_id"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "schema_version",
+                    "chain_id",
+                    "pool_id",
+                    "pool_key",
+                    "token",
+                    "quote_token",
+                    "launch_token_is_token1",
+                    "controller",
+                    "creator",
+                    "owner",
+                    "logo_url",
+                    "parameters",
+                    "range",
+                    "supply",
+                    "trading_start",
+                    "status",
+                    "fee_schedule",
+                    "market",
+                    "created",
+                    "as_of",
+                    "principal",
+                    "fee_ledger"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request parameters are invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected server error occurred",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The indexed head is missing, inconsistent or stale",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/governance/{chainId}/proposals": {
       "get": {
         "tags": [
@@ -13701,6 +16333,1686 @@
           },
           "500": {
             "description": "An unexpected server error occurred",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/identity/x/link/start": {
+      "post": {
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Start linking an X account",
+        "description": "Starts linking an X account to a wallet address. Returns the x.com authorization URL for the person to open and a private link ID. Linking is public: once linked, anyone can see the address's X handle. Then: GET /v1/identity/x/link/{link_id} with the code from X, sign typed_data, POST .../complete. Expires in 10 minutes",
+        "operationId": "post_StartXLink",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "chain_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^0x[a-fA-F0-9]+$",
+                        "description": "A hexadecimal number"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\d+$",
+                        "description": "A decimal number"
+                      },
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0
+                      }
+                    ],
+                    "description": "Chain ID, decimal or 0x hex. Starknet mainnet is 0x534e5f4d41494e"
+                  },
+                  "address": {
+                    "type": "string",
+                    "maxLength": 66,
+                    "description": "Wallet address, 0x hex",
+                    "example": "0x7a16fF8270133F063aAb6C9977183D9e72835428"
+                  },
+                  "return_to": {
+                    "type": "string",
+                    "maxLength": 2048,
+                    "format": "uri",
+                    "description": "Page on an allowed Ekubo origin to send the browser back to after X, with x_link=complete|cancelled|failed and x_link_code. Omit it (agents) to show the code on a page instead"
+                  }
+                },
+                "required": [
+                  "chain_id",
+                  "address"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Link started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "link_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{43}$",
+                      "description": "Link ID returned by the start call. Keep it private"
+                    },
+                    "authorization_url": {
+                      "type": "string",
+                      "description": "Open this in the person's browser to approve on x.com"
+                    },
+                    "expires_at": {
+                      "type": "string",
+                      "description": "ISO 8601; X approval must finish by then"
+                    }
+                  },
+                  "required": [
+                    "link_id",
+                    "authorization_url",
+                    "expires_at"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request parameters are invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP or for this address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected server error occurred",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The chain could not be reached, or rate limits are not configured; retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/identity/x/callback": {
+      "get": {
+        "tags": [
+          "Identity"
+        ],
+        "summary": "X authorization callback",
+        "description": "Where x.com sends the browser after approval, for links and X-side unlinks. Records the verified X account against the attempt but never links or unlinks on its own: it shows the completion code, or redirects to return_to with it",
+        "operationId": "get_XLinkCallback",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "required": false,
+            "name": "state",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "required": false,
+            "name": "code",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 256
+            },
+            "required": false,
+            "name": "error",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Page showing the completion code",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "302": {
+            "description": "Redirect to return_to"
+          },
+          "400": {
+            "description": "The link expired or was already used",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/identity/x/link/{link_id}/complete": {
+      "post": {
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Complete a link with the wallet signature",
+        "description": "Verifies the wallet's signature over typed_data and links the address to the X account. An ECDSA signature links the address on every chain of its namespace; a contract-account signature (ERC-1271, ERC-6492, Starknet) only on the chain it was verified on. Relinking replaces the previous link, which is kept in history",
+        "operationId": "post_CompleteXLink",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$",
+              "description": "Link ID returned by the start call. Keep it private"
+            },
+            "required": true,
+            "description": "Link ID returned by the start call. Keep it private",
+            "name": "link_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 18,
+                    "description": "Completion code shown to the person after approving on X (on the callback page, or as x_link_code on the return URL). Case and dashes are ignored"
+                  },
+                  "signature": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "maxItems": 32
+                      }
+                    ],
+                    "description": "EVM: the 0x hex signature over typed_data (ECDSA, ERC-1271 or ERC-6492). Starknet: the array of signature felts"
+                  }
+                },
+                "required": [
+                  "code",
+                  "signature"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Linked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "chain_id": {
+                      "type": "string"
+                    },
+                    "address": {
+                      "type": "string"
+                    },
+                    "identity": {
+                      "type": "object",
+                      "properties": {
+                        "x_user_id": {
+                          "type": "string",
+                          "description": "Immutable numeric X user ID"
+                        },
+                        "x_handle": {
+                          "type": "string",
+                          "description": "X handle without the @, as it was when linked. A renamed account shows its old handle until relinked"
+                        },
+                        "x_url": {
+                          "type": "string",
+                          "description": "Profile URL on x.com, by user ID"
+                        },
+                        "linked_at": {
+                          "type": "string",
+                          "description": "When the link was made, ISO 8601"
+                        },
+                        "scope": {
+                          "type": "string",
+                          "enum": [
+                            "namespace",
+                            "chain"
+                          ],
+                          "description": "namespace: proven by the address's own key, holds on every EVM chain. chain: proven by a contract account, holds only on verified_chain_id"
+                        },
+                        "verified_chain_id": {
+                          "type": "string",
+                          "description": "Decimal ID of the chain the signature was checked on"
+                        },
+                        "signature_kind": {
+                          "type": "string",
+                          "enum": [
+                            "ecdsa",
+                            "erc1271",
+                            "erc6492",
+                            "starknet"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "x_user_id",
+                        "x_handle",
+                        "x_url",
+                        "linked_at",
+                        "scope",
+                        "verified_chain_id",
+                        "signature_kind"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "chain_id",
+                    "address",
+                    "identity"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request parameters are invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The signature does not prove the address signed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The completion code is wrong",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or expired link; start again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not ready for this step, the nonce was already used, or a contract-account signature cannot remove a link made with the address's own key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP or for this address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected server error occurred",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The chain could not be reached, or rate limits are not configured; retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/identity/x/link/{link_id}": {
+      "get": {
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Get a link in progress and the message to sign",
+        "description": "Status of a link. Once the person has approved on X, pass the completion code to get the verified X account and typed_data: the exact message the wallet at address must sign, unchanged. Five wrong codes discard the link",
+        "operationId": "get_GetXLink",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$",
+              "description": "Link ID returned by the start call. Keep it private"
+            },
+            "required": true,
+            "description": "Link ID returned by the start call. Keep it private",
+            "name": "link_id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 32
+            },
+            "required": false,
+            "name": "code",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The link",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "link_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{43}$",
+                      "description": "Link ID returned by the start call. Keep it private"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "awaiting_x",
+                        "awaiting_signature"
+                      ],
+                      "description": "awaiting_x: the person has not approved on X yet. awaiting_signature: X is verified; with the code, typed_data is returned to sign"
+                    },
+                    "chain_id": {
+                      "type": "string",
+                      "description": "Decimal chain ID"
+                    },
+                    "address": {
+                      "type": "string",
+                      "description": "Canonical address being linked"
+                    },
+                    "expires_at": {
+                      "type": "string",
+                      "description": "ISO 8601"
+                    },
+                    "x_user_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "x_handle": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "typed_data": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "types": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "type"
+                              ]
+                            }
+                          }
+                        },
+                        "primaryType": {
+                          "type": "string"
+                        },
+                        "domain": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "message": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "types",
+                        "primaryType",
+                        "domain",
+                        "message"
+                      ],
+                      "description": "Null until X is verified and the right code is given"
+                    }
+                  },
+                  "required": [
+                    "link_id",
+                    "status",
+                    "chain_id",
+                    "address",
+                    "expires_at",
+                    "x_user_id",
+                    "x_handle",
+                    "typed_data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request parameters are invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The signature does not prove the address signed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The completion code is wrong",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or expired link; start again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not ready for this step, the nonce was already used, or a contract-account signature cannot remove a link made with the address's own key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP or for this address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected server error occurred",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The chain could not be reached, or rate limits are not configured; retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/identity/x/unlink/message": {
+      "post": {
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Get the message to sign to unlink",
+        "description": "Returns typed_data for the wallet to sign to remove its X link, then DELETE /v1/identity/x/link. Expires in 10 minutes",
+        "operationId": "post_GetXUnlinkMessage",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "chain_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^0x[a-fA-F0-9]+$",
+                        "description": "A hexadecimal number"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\d+$",
+                        "description": "A decimal number"
+                      },
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0
+                      }
+                    ],
+                    "description": "Chain ID, decimal or 0x hex. Starknet mainnet is 0x534e5f4d41494e"
+                  },
+                  "address": {
+                    "type": "string",
+                    "maxLength": 66,
+                    "description": "Wallet address, 0x hex",
+                    "example": "0x7a16fF8270133F063aAb6C9977183D9e72835428"
+                  }
+                },
+                "required": [
+                  "chain_id",
+                  "address"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The message",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "nonce": {
+                      "type": "string"
+                    },
+                    "expires_at": {
+                      "type": "string",
+                      "description": "ISO 8601"
+                    },
+                    "typed_data": {
+                      "type": "object",
+                      "properties": {
+                        "types": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "type"
+                              ]
+                            }
+                          }
+                        },
+                        "primaryType": {
+                          "type": "string"
+                        },
+                        "domain": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "message": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "types",
+                        "primaryType",
+                        "domain",
+                        "message"
+                      ],
+                      "description": "The exact message to sign: EIP-712 typed data on EVM chains (eth_signTypedData_v4), SNIP-12 revision 1 typed data on Starknet. Sign it unchanged"
+                    }
+                  },
+                  "required": [
+                    "nonce",
+                    "expires_at",
+                    "typed_data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request parameters are invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The signature does not prove the address signed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The completion code is wrong",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or expired link; start again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not ready for this step, the nonce was already used, or a contract-account signature cannot remove a link made with the address's own key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP or for this address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected server error occurred",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The chain could not be reached, or rate limits are not configured; retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/identity/x/link": {
+      "delete": {
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Unlink with a wallet signature",
+        "description": "Removes the address's X link, proven by a signature over the unlink message. An ECDSA signature removes every link of the address; a contract-account signature only the link made on its chain, and is refused with 409 (the nonce stays usable) when the address's link there is its all-chain ECDSA link",
+        "operationId": "delete_DeleteXLink",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "chain_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^0x[a-fA-F0-9]+$",
+                        "description": "A hexadecimal number"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\d+$",
+                        "description": "A decimal number"
+                      },
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0
+                      }
+                    ],
+                    "description": "Chain ID, decimal or 0x hex. Starknet mainnet is 0x534e5f4d41494e"
+                  },
+                  "address": {
+                    "type": "string",
+                    "maxLength": 66,
+                    "description": "Wallet address, 0x hex",
+                    "example": "0x7a16fF8270133F063aAb6C9977183D9e72835428"
+                  },
+                  "nonce": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-f]{62,64}$"
+                  },
+                  "signature": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "maxItems": 32
+                      }
+                    ],
+                    "description": "EVM: the 0x hex signature over typed_data (ECDSA, ERC-1271 or ERC-6492). Starknet: the array of signature felts"
+                  }
+                },
+                "required": [
+                  "chain_id",
+                  "address",
+                  "nonce",
+                  "signature"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Unlinked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "removed": {
+                      "type": "integer",
+                      "description": "Links removed. An ECDSA signature removes every link of the address; a contract-account signature only the link on its chain"
+                    }
+                  },
+                  "required": [
+                    "removed"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request parameters are invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The signature does not prove the address signed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The completion code is wrong",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or expired link; start again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not ready for this step, the nonce was already used, or a contract-account signature cannot remove a link made with the address's own key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP or for this address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected server error occurred",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The chain could not be reached, or rate limits are not configured; retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/identity/x/unlink/start": {
+      "post": {
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Start removing an X account's links",
+        "description": "For the owner of an X account: removes every link between that X account and wallet addresses, proven by signing in with X, without a wallet. Returns the x.com authorization URL for the person to open and a private unlink ID. Then POST /v1/identity/x/unlink/{unlink_id}/complete with the code from X. Expires in 10 minutes",
+        "operationId": "post_StartXUnlink",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "return_to": {
+                    "type": "string",
+                    "maxLength": 2048,
+                    "format": "uri",
+                    "description": "Page on an allowed Ekubo origin to send the browser back to after X, with x_unlink=complete|cancelled|failed and x_unlink_code. Omit it (agents) to show the code on a page instead"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Unlink started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "unlink_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{43}$",
+                      "description": "Unlink ID returned by the start call. Keep it private"
+                    },
+                    "authorization_url": {
+                      "type": "string",
+                      "description": "Open this in the person's browser to sign in on x.com"
+                    },
+                    "expires_at": {
+                      "type": "string",
+                      "description": "ISO 8601; X approval must finish by then"
+                    }
+                  },
+                  "required": [
+                    "unlink_id",
+                    "authorization_url",
+                    "expires_at"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request parameters are invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The completion code is wrong",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or expired unlink; start again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The person has not signed in on X yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP or for this address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected server error occurred",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The chain could not be reached, or rate limits are not configured; retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/identity/x/unlink/{unlink_id}/complete": {
+      "post": {
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Remove an X account's links",
+        "description": "With the code shown after signing in on X, removes every link between that X account and wallet addresses, on every chain, and discards links to it still in progress. Removed links are kept in history",
+        "operationId": "post_CompleteXUnlink",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$",
+              "description": "Unlink ID returned by the start call. Keep it private"
+            },
+            "required": true,
+            "description": "Unlink ID returned by the start call. Keep it private",
+            "name": "unlink_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 18,
+                    "description": "Completion code shown to the person after signing in on X (on the callback page, or as x_unlink_code on the return URL). Case and dashes are ignored"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Unlinked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "x_user_id": {
+                      "type": "string",
+                      "description": "The X account that signed in"
+                    },
+                    "x_handle": {
+                      "type": "string",
+                      "description": "Its current handle, without the @"
+                    },
+                    "removed": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "address": {
+                            "type": "string",
+                            "description": "Canonical address"
+                          },
+                          "scope": {
+                            "type": "string",
+                            "enum": [
+                              "namespace",
+                              "chain"
+                            ]
+                          },
+                          "verified_chain_id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "address",
+                          "scope",
+                          "verified_chain_id"
+                        ]
+                      },
+                      "description": "Every link to this X account, now removed. Empty if there were none"
+                    }
+                  },
+                  "required": [
+                    "x_user_id",
+                    "x_handle",
+                    "removed"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request parameters are invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The completion code is wrong",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or expired unlink; start again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The person has not signed in on X yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP or for this address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected server error occurred",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The chain could not be reached, or rate limits are not configured; retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/identity/addresses": {
+      "get": {
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Look up linked X accounts",
+        "description": "Linked X accounts for up to 100 addresses on one chain. Repeat address. Cached for 30 seconds",
+        "operationId": "get_LookupXIdentities",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "title": "Chain ID",
+              "description": "The ID of the network that is being fetched",
+              "format": "int64",
+              "minimum": 1,
+              "maximum": 9223372036854776000
+            },
+            "required": true,
+            "description": "The ID of the network that is being fetched",
+            "name": "chainId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^0x[a-fA-F0-9]+$",
+                    "description": "A hexadecimal number"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\d+$",
+                    "description": "A decimal number"
+                  }
+                ],
+                "title": "Address",
+                "description": "An address on the specified blockchain network"
+              },
+              "description": "Repeat for each address (?address=0x...&address=0x...)"
+            },
+            "required": true,
+            "description": "Repeat for each address (?address=0x...&address=0x...)",
+            "name": "address",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Linked X accounts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "chain_id": {
+                      "type": "string"
+                    },
+                    "identities": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "properties": {
+                          "x_user_id": {
+                            "type": "string",
+                            "description": "Immutable numeric X user ID"
+                          },
+                          "x_handle": {
+                            "type": "string",
+                            "description": "X handle without the @, as it was when linked. A renamed account shows its old handle until relinked"
+                          },
+                          "x_url": {
+                            "type": "string",
+                            "description": "Profile URL on x.com, by user ID"
+                          },
+                          "linked_at": {
+                            "type": "string",
+                            "description": "When the link was made, ISO 8601"
+                          },
+                          "scope": {
+                            "type": "string",
+                            "enum": [
+                              "namespace",
+                              "chain"
+                            ],
+                            "description": "namespace: proven by the address's own key, holds on every EVM chain. chain: proven by a contract account, holds only on verified_chain_id"
+                          },
+                          "verified_chain_id": {
+                            "type": "string",
+                            "description": "Decimal ID of the chain the signature was checked on"
+                          },
+                          "signature_kind": {
+                            "type": "string",
+                            "enum": [
+                              "ecdsa",
+                              "erc1271",
+                              "erc6492",
+                              "starknet"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "x_user_id",
+                          "x_handle",
+                          "x_url",
+                          "linked_at",
+                          "scope",
+                          "verified_chain_id",
+                          "signature_kind"
+                        ]
+                      },
+                      "description": "Keyed by canonical address (EVM lowercase; Starknet 0x + 64 hex). Null when the address has no link on this chain"
+                    }
+                  },
+                  "required": [
+                    "chain_id",
+                    "identities"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request parameters are invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP or for this address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected server error occurred",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The chain could not be reached, or rate limits are not configured; retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/identity/x/address": {
+      "get": {
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Look up one address's X account, uncached",
+        "description": "The linked X account of one address, read fresh and never cached. For a wallet showing its own link right after linking or unlinking; use GET /v1/identity/addresses for everyone else",
+        "operationId": "get_LookupOwnXIdentity",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "title": "Chain ID",
+              "description": "The ID of the network that is being fetched",
+              "format": "int64",
+              "minimum": 1,
+              "maximum": 9223372036854776000
+            },
+            "required": true,
+            "description": "The ID of the network that is being fetched",
+            "name": "chainId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^0x[a-fA-F0-9]+$",
+                  "description": "A hexadecimal number"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\d+$",
+                  "description": "A decimal number"
+                }
+              ],
+              "title": "Address",
+              "description": "An address on the specified blockchain network"
+            },
+            "required": true,
+            "description": "An address on the specified blockchain network",
+            "name": "address",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Linked X account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "chain_id": {
+                      "type": "string"
+                    },
+                    "identities": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "properties": {
+                          "x_user_id": {
+                            "type": "string",
+                            "description": "Immutable numeric X user ID"
+                          },
+                          "x_handle": {
+                            "type": "string",
+                            "description": "X handle without the @, as it was when linked. A renamed account shows its old handle until relinked"
+                          },
+                          "x_url": {
+                            "type": "string",
+                            "description": "Profile URL on x.com, by user ID"
+                          },
+                          "linked_at": {
+                            "type": "string",
+                            "description": "When the link was made, ISO 8601"
+                          },
+                          "scope": {
+                            "type": "string",
+                            "enum": [
+                              "namespace",
+                              "chain"
+                            ],
+                            "description": "namespace: proven by the address's own key, holds on every EVM chain. chain: proven by a contract account, holds only on verified_chain_id"
+                          },
+                          "verified_chain_id": {
+                            "type": "string",
+                            "description": "Decimal ID of the chain the signature was checked on"
+                          },
+                          "signature_kind": {
+                            "type": "string",
+                            "enum": [
+                              "ecdsa",
+                              "erc1271",
+                              "erc6492",
+                              "starknet"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "x_user_id",
+                          "x_handle",
+                          "x_url",
+                          "linked_at",
+                          "scope",
+                          "verified_chain_id",
+                          "signature_kind"
+                        ]
+                      },
+                      "description": "Keyed by canonical address (EVM lowercase; Starknet 0x + 64 hex). Null when the address has no link on this chain"
+                    }
+                  },
+                  "required": [
+                    "chain_id",
+                    "identities"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request parameters are invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP or for this address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected server error occurred",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The chain could not be reached, or rate limits are not configured; retry",
             "content": {
               "application/json": {
                 "schema": {

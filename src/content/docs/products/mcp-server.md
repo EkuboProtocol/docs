@@ -1,7 +1,8 @@
 ---
 description: >-
   Connect an AI agent to Ekubo: quotes, pool and position data, and unsigned
-  execution plans for Ekubo, Aave, Morpho, Sky, Lido, Merkl, and Aerodrome over the Model
+  execution plans for Ekubo, Uniswap, Curve, Aave, Morpho, Sky, Lido, Merkl,
+  and Aerodrome, plus MoonPay and Coinbase on- and off-ramps, over the Model
   Context Protocol
 title: "MCP server"
 ---
@@ -45,6 +46,41 @@ server manually, use Grok Build's native TOML shape:
 url = "https://mcp.ekubo.org/mcp"
 ```
 
+### Claude Code
+
+```sh
+claude mcp add --transport http ekubo https://mcp.ekubo.org/mcp
+```
+
+To share the server with everyone working in a repository, put the JSON from [Other MCP clients](#other-mcp-clients) in a `.mcp.json` file at the repository root instead.
+
+### Codex
+
+```sh
+codex mcp add ekubo --url https://mcp.ekubo.org/mcp
+```
+
+The command writes this entry to `~/.codex/config.toml`, which you can also add by hand:
+
+```toml
+[mcp_servers.ekubo]
+url = "https://mcp.ekubo.org/mcp"
+```
+
+### Cursor
+
+Add the server to `.cursor/mcp.json` in a project, or to `~/.cursor/mcp.json` to use it in every project:
+
+```json
+{
+  "mcpServers": {
+    "ekubo": {
+      "url": "https://mcp.ekubo.org/mcp"
+    }
+  }
+}
+```
+
 ### Other MCP clients
 
 For clients that accept remote MCP servers in a local configuration file, add:
@@ -60,7 +96,7 @@ For clients that accept remote MCP servers in a local configuration file, add:
 }
 ```
 
-Most clients also accept it from the command line. For example, Claude Code uses `claude mcp add --transport http ekubo https://mcp.ekubo.org/mcp`.
+`https://mcp.ekubo.org/mcp` serves every tool. For a smaller tool list, connect one protocol at a time: `https://mcp.ekubo.org/mcp/ekubo` has Ekubo's 20 core tools (tokens, swap and bridge quotes, pools, LP positions, transfers and rewards), and `https://mcp.ekubo.org/mcp/ekubo-advanced` has TWAMM orders, auctions and pool administration. To combine protocols on one connection, use `https://mcp.ekubo.org/mcp?protocols=ekubo+ekubo-advanced`. Tools behave the same on every endpoint, and `GET https://mcp.ekubo.org/` lists each endpoint with its tools. Safe multisig tools are not bundled: connect `https://mcp.ekubo.org/mcp/safe` as a separate server.
 
 ## What it can do
 
